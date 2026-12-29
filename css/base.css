@@ -122,6 +122,7 @@
   --texto-grande: clamp(1.125rem, 1.5vw, 1.3125rem);
   --texto-medio: clamp(1.125rem, 1.4vw, 1.25rem);
   --texto-normal: 1.125rem;
+  --texto-pequeno: .8125rem;
 
   /* Espacios */
   --margen-lateral: max(clamp(20px, 5vw, 72px), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));

@@ -375,6 +375,51 @@
 }
 
 
+/* Aviso legal: un desplegable pequeño debajo del pie. Cerrado, se ve solo la palabra */
+.aviso-legal {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--margen-lateral) var(--hueco-rejilla);
+  font-size: var(--texto-pequeno);
+}
+
+.aviso-legal__resumen {
+  width: max-content;
+  color: var(--color-suave);
+  cursor: pointer;
+  list-style: none;
+}
+
+.aviso-legal__resumen::-webkit-details-marker {
+  display: none;
+}
+
+.aviso-legal__resumen:hover,
+.aviso-legal[open] .aviso-legal__resumen {
+  color: var(--color-texto);
+}
+
+.aviso-legal__resumen:focus-visible {
+  outline: 2px solid var(--color-verde);
+  outline-offset: 4px;
+}
+
+.aviso-legal__texto {
+  max-width: 70ch;
+  margin-top: 14px;
+  color: var(--color-suave);
+  line-height: 1.6;
+}
+
+.aviso-legal__texto p + p {
+  margin-top: 8px;
+}
+
+.aviso-legal__texto a {
+  color: var(--color-verde);
+}
+
+
 /* ---------- 6. Textos con estilo ---------- */
 
 /* La primera frase de una página o de un apartado */
