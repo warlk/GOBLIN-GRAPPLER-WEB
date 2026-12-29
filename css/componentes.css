@@ -1,0 +1,863 @@
+/* =========================================================
+   COMPONENTES
+   Piezas que salen en más de una página. Cada una lleva junto
+   lo suyo: aspecto, estados, ratón y móvil.
+
+   Nombres:  .pieza   .pieza__parte   .pieza--variante   .esta-estado
+
+    1. Salto al contenido     8. Clip
+    2. Botón                  9. Gradilla y probetas
+    3. Icono                 10. Ingrediente principal
+    4. Cabecera              11. Sesiones
+    5. Pie                   12. Ingrediente secreto
+    6. Textos con estilo     13. Dibujo que se traza solo
+    7. Sello y aviso         14. Golpazo
+   ========================================================= */
+
+
+/* ---------- 1. Salto al contenido (teclado) ---------- */
+
+.salto {
+  position: absolute;
+  z-index: 9;
+  top: -60px;
+  left: 12px;
+  padding: 12px 18px;
+  border-radius: var(--radio);
+  background: #fff;
+  color: var(--color-fondo);
+  font-weight: 600;
+}
+
+.salto:focus {
+  top: 12px;
+}
+
+
+/* ---------- 2. Botón ----------
+   El principal va lleno de líquido. La variante --vacio está casi vacía
+   y se llena al ir a pulsarla. */
+
+.boton {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 10px 24px;
+  border-radius: var(--radio);
+  background: var(--color-verde);
+  color: var(--color-fondo);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: transform .16s var(--curva-salida), color .16s;
+}
+
+/* El líquido */
+.boton::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -8px -12% 0;
+  border-radius: 50% 50% 0 0 / 8px 8px 0 0;
+  background: var(--color-verde-claro);
+  transform: translateY(101%);
+  transition: transform .32s var(--curva-salida);
+}
+
+.boton:active {
+  transform: scale(.97);
+}
+
+.boton--vacio {
+  background: rgb(6 20 18 / .55);
+  color: #fff;
+}
+
+.boton--vacio::before {
+  background: var(--color-verde);
+  transform: translateY(calc(100% - 7px));
+}
+
+/* El borde del vaso */
+.boton--vacio::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--color-vidrio);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.boton:focus-visible::before,
+.boton:active::before {
+  transform: none;
+}
+
+.boton--vacio:focus-visible,
+.boton--vacio:active {
+  color: var(--color-fondo);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .boton:hover::before {
+    transform: none;
+  }
+
+  .boton--vacio:hover {
+    color: var(--color-fondo);
+  }
+}
+
+/* Varios botones seguidos */
+.botonera {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  max-width: none;
+}
+
+/* Al dejar el dedo puesto, un control no se selecciona como si fuera texto */
+.boton,
+.cabecera a,
+.clip__boton,
+.entrada__leer,
+.frasco,
+.pie__subir {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+
+/* ---------- 3. Icono ---------- */
+
+.icono {
+  flex: none;
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+
+/* ---------- 4. Cabecera ---------- */
+
+.cabecera {
+  position: sticky;
+  z-index: 5;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 3vw, 36px);
+  padding: 8px var(--margen-lateral);
+  border-bottom: 1px solid var(--color-linea);
+  background: var(--color-fondo);
+}
+
+/* Barra de lectura: se llena al bajar y se vacía al subir. La mueve el
+   navegador solo; para los que no saben, js/componentes.js cambia --leido. */
+.cabecera::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -2px;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-agua-oscura), var(--color-verde));
+  transform: scaleX(var(--leido, 0));
+  transform-origin: 0 50%;
+  will-change: transform;
+  pointer-events: none;
+}
+
+@keyframes llenar-barra {
+  from { transform: scaleX(0); }
+  to { transform: none; }
+}
+
+/* Lleva !important para seguir funcionando con las animaciones apagadas:
+   no se mueve sola, solo acompaña al dedo. */
+@supports (animation-timeline: scroll()) {
+  .cabecera::after {
+    animation: llenar-barra linear both !important;
+    animation-timeline: scroll(root) !important;
+  }
+}
+
+.cabecera__marca {
+  margin-right: auto;
+}
+
+.cabecera__marca img {
+  width: 58px;
+  height: 57px;
+}
+
+.cabecera__menu {
+  display: flex;
+  gap: clamp(14px, 2.6vw, 34px);
+}
+
+.cabecera__menu a {
+  position: relative;
+  margin: 0 -4px;
+  padding: 10px 4px;
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color .15s;
+}
+
+.cabecera__menu a::after {
+  content: "";
+  position: absolute;
+  right: 4px;
+  bottom: 6px;
+  left: 4px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--color-verde);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+.cabecera__menu a[aria-current] {
+  color: var(--color-verde);
+}
+
+.cabecera__menu a[aria-current]::after {
+  transform: none;
+  transition: transform .22s var(--curva-salida);
+}
+
+.cabecera__menu a:active {
+  color: var(--color-verde);
+}
+
+/* Se ve de 38 px, pero el borde transparente también se puede tocar:
+   46 px para el dedo. */
+.cabecera__instagram {
+  justify-content: center;
+  width: 46px;
+  min-height: 46px;
+  margin: -4px;
+  padding: 0;
+  border: 4px solid transparent;
+  border-radius: 10px;
+  background-clip: padding-box;
+}
+
+.cabecera__instagram::after {
+  border-radius: var(--radio);
+}
+
+.cabecera__instagram:focus-visible {
+  outline-offset: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cabecera__menu a:hover {
+    color: var(--color-verde);
+  }
+}
+
+@media (max-width: 760px) {
+  .cabecera {
+    flex-wrap: wrap;
+    row-gap: 0;
+    padding-bottom: 0;
+  }
+
+  .cabecera__marca img {
+    width: 50px;
+    height: 49px;
+  }
+
+  .cabecera__menu {
+    order: 3;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+  }
+}
+
+@media (max-width: 350px) {
+  .cabecera__menu {
+    gap: 4px;
+  }
+
+  .cabecera__menu a {
+    font-size: 15px;
+  }
+}
+
+
+/* ---------- 5. Pie: el duende asoma ---------- */
+
+.pie {
+  --relleno-pie: clamp(36px, 4vw, 56px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 28px;
+  padding-top: var(--relleno-pie);
+  padding-bottom: 0;
+}
+
+.pie__lema {
+  padding-bottom: var(--relleno-pie);
+  color: var(--color-titular);
+  font-family: var(--letra-titular);
+  font-size: clamp(30px, 4vw, 54px);
+  line-height: 1.08;
+  text-transform: uppercase;
+}
+
+.pie__lema a {
+  padding: 8px 0;
+}
+
+.pie__subir {
+  display: flex;
+  align-items: end;
+  gap: 18px;
+  color: var(--color-suave);
+  text-decoration: none;
+}
+
+.pie__texto {
+  padding-bottom: var(--relleno-pie);
+}
+
+.pie__ventana {
+  display: block;
+  overflow: hidden;
+  width: clamp(84px, 8vw, 112px);
+  aspect-ratio: 1 / .74;
+}
+
+.pie__duende {
+  width: 100%;
+  transform: translateY(5%);
+  transition: transform .5s cubic-bezier(.2, 1.3, .4, 1);
+}
+
+.con-js .pie__subir:not(.esta-visto) .pie__duende {
+  transform: translateY(70%);
+}
+
+.pie__subir:active .pie__texto {
+  color: #fff;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pie__subir:hover .pie__texto {
+    color: #fff;
+  }
+
+  .pie__subir:hover .pie__duende {
+    transform: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .pie__subir {
+    justify-content: space-between;
+    width: 100%;
+  }
+}
+
+
+/* ---------- 6. Textos con estilo ---------- */
+
+/* La primera frase de una página o de un apartado */
+.entradilla {
+  max-width: 48ch;
+  margin-top: 22px;
+  color: var(--color-titular);
+  font-size: var(--texto-entradilla);
+  text-wrap: balance;
+}
+
+/* Una frase de su historia, con letra de titular */
+.frase {
+  color: var(--color-titular);
+  font: 400 clamp(1.25rem, 1.5vw, 1.5rem)/1.2 var(--letra-titular);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.frase span {
+  display: block;
+}
+
+/* Una frase grande, en verde, que corta el texto */
+.destaca {
+  color: var(--color-verde);
+  font: 400 clamp(30px, 4.6vw, 54px)/1.12 var(--letra-titular);
+  text-transform: uppercase;
+}
+
+
+/* ---------- 7. Sello y aviso de confidencial ---------- */
+
+.sello {
+  display: inline-block;
+  margin: 0 0 .3em .5em;
+  padding: 5px 9px 4px;
+  border: 2px solid;
+  border-radius: 4px;
+  color: var(--color-verde);
+  font: 400 15px/1 var(--letra-titular);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  vertical-align: middle;
+  white-space: nowrap;
+  opacity: .85;
+  transform: rotate(-5deg);
+}
+
+.aviso {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 14px;
+  color: var(--color-verde);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.aviso svg {
+  flex: none;
+  width: 12px;
+  height: 15px;
+}
+
+
+/* ---------- 8. Clip: parado con su foto; al pulsar, se ve una vez ---------- */
+
+.clip {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radio);
+  background: var(--color-panel);
+}
+
+.clip__video,
+.clip__foto {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.clip__boton {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 9px;
+  width: 100%;
+  padding: 10px;
+  border: 0;
+  border-radius: var(--radio);
+  background: linear-gradient(transparent 52%, rgb(6 20 18 / .86));
+  color: #fff;
+  font: 400 clamp(17px, 1.5vw, 21px)/1 var(--letra-titular);
+  text-align: left;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity .2s;
+}
+
+.clip__nombre {
+  line-height: 30px;
+}
+
+.clip__icono {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  padding: 5px;
+  border-radius: 50%;
+  background: var(--color-verde);
+  fill: var(--color-fondo);
+  transition: transform .16s var(--curva-salida);
+}
+
+.clip__boton:active .clip__icono {
+  transform: scale(.92);
+}
+
+/* Ya ha empezado: se quita la foto */
+.clip.esta-abierto .clip__foto {
+  visibility: hidden;
+}
+
+/* En marcha: se quita el botón, salvo que se llegue a él con el teclado */
+.clip.esta-en-marcha .clip__boton {
+  opacity: 0;
+}
+
+.clip .clip__boton:focus-visible {
+  opacity: 1;
+  outline-offset: -4px;
+}
+
+/* Dentro de un artículo, a todo el ancho */
+.clip--grande {
+  margin: 28px 0;
+}
+
+.clip--grande .clip__boton {
+  gap: 12px;
+  padding: 16px;
+  font-size: clamp(21px, 2.4vw, 28px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .clip__boton:hover .clip__icono {
+    transform: scale(1.1);
+  }
+}
+
+@media (max-width: 760px) {
+  .clip .clip__boton {
+    gap: 13px;
+    padding: 16px;
+    font-size: 27px;
+  }
+
+  .clip__nombre {
+    line-height: 46px;
+  }
+
+  .clip__icono {
+    width: 46px;
+    height: 46px;
+    padding: 9px;
+  }
+}
+
+
+/* ---------- 9. Gradilla y probetas ---------- */
+
+.vidrio {
+  fill: none;
+  stroke: var(--color-vidrio);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.vidrio--grueso {
+  stroke-width: 3.5;
+}
+
+.vidrio__fondo {
+  fill: #0A2723;
+}
+
+.vidrio__brillo {
+  fill: none;
+  stroke: #E9FFF8;
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: .5;
+}
+
+.liquido {
+  fill: var(--color-verde);
+}
+
+.liquido--agua {
+  fill: var(--color-agua);
+}
+
+.gradilla {
+  flex: 0 1 250px;
+  align-self: end;
+  max-width: 250px;
+  height: auto;
+}
+
+.gradilla__barra {
+  fill: var(--color-metal);
+}
+
+/* Las probetas se llenan al verse, de tres en tres */
+.gradilla .liquido {
+  transition: transform .9s var(--curva-liquido) .1s;
+}
+
+.gradilla__probeta:nth-of-type(3n + 2) .liquido { transition-delay: .24s; }
+.gradilla__probeta:nth-of-type(3n) .liquido { transition-delay: .38s; }
+
+.con-js .gradilla:not(.esta-visto) .liquido {
+  transform: translateY(105px);
+}
+
+@media (max-width: 760px) {
+  .gradilla {
+    flex-basis: 200px;
+    margin: 6px 0 0;
+  }
+}
+
+
+/* ---------- 10. Ingrediente principal: el jiu-jitsu ---------- */
+
+.ingrediente {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(24px, 4vw, 64px);
+  align-items: end;
+  margin-bottom: clamp(20px, 2.4vw, 32px);
+  padding: clamp(24px, 3vw, 40px);
+  border: 3px solid var(--color-metal);
+  border-radius: 10px;
+  background: var(--color-fondo);
+}
+
+h3 + .ingrediente {
+  margin-top: clamp(18px, 2vw, 26px);
+}
+
+.ingrediente__nombre {
+  margin: 0 0 12px;
+  color: var(--color-titular);
+  font: 400 var(--titulo-bloque)/1.05 var(--letra-titular);
+  text-transform: uppercase;
+}
+
+.ingrediente p {
+  max-width: 46ch;
+  color: var(--color-titular);
+}
+
+.ingrediente .ingrediente__dosis {
+  margin-bottom: 14px;
+  color: var(--color-verde);
+  font: 400 clamp(26px, 3vw, 42px)/1.1 var(--letra-titular);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.ingrediente .gradilla {
+  width: clamp(170px, 17vw, 220px);
+}
+
+@media (max-width: 760px) {
+  .ingrediente {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+/* ---------- 11. Sesiones: cada entreno, en su frasco ---------- */
+
+.sesiones {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 var(--hueco-rejilla);
+  list-style: none;
+}
+
+.sesion {
+  display: grid;
+  grid-template-columns: clamp(46px, 4vw, 56px) minmax(0, 1fr);
+  gap: clamp(14px, 1.5vw, 22px);
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--color-linea);
+}
+
+.sesion__dibujo {
+  width: 100%;
+  transform-origin: 50% 100%;
+  transition: transform .25s cubic-bezier(.3, 1.6, .5, 1);
+}
+
+.sesion__nombre {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--color-titular);
+  font: 400 clamp(23px, 2.2vw, 31px)/1.05 var(--letra-titular);
+  text-transform: uppercase;
+}
+
+.sesion__detalle {
+  color: var(--color-suave);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sesion:hover .sesion__dibujo {
+    transform: rotate(-5deg);
+  }
+}
+
+@media (max-width: 1100px) {
+  .sesiones {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .sesiones {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sesion {
+    grid-template-columns: 44px minmax(0, 1fr);
+    padding: 14px 0;
+  }
+}
+
+
+/* ---------- 12. Ingrediente secreto: tachado hasta que se toca ---------- */
+
+.secreto {
+  color: var(--color-titular);
+  line-height: 1.9;
+}
+
+.secreto__palabra {
+  position: relative;
+  padding: 3px 8px;
+  border: 0;
+  background: none;
+  color: var(--color-verde);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.secreto__ayuda {
+  display: block;
+  margin-top: 2px;
+  color: var(--color-suave);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+/* Sin JavaScript no hay tachón: la palabra se lee */
+.con-js .secreto__palabra::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+  background: repeating-linear-gradient(100deg, #2B5F55 0 7px, #255349 7px 14px);
+  transform: rotate(-.6deg);
+  transform-origin: 100% 50%;
+  transition: transform .45s var(--curva-salida);
+}
+
+.con-js .secreto__palabra:not(.esta-abierto) {
+  color: transparent;
+}
+
+.con-js .secreto__palabra:not(.esta-abierto),
+.con-js .secreto__ayuda {
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.con-js .secreto__palabra.esta-abierto::after {
+  transform: rotate(-.6deg) scaleX(0);
+}
+
+.secreto__palabra.esta-abierto + .secreto__ayuda {
+  visibility: hidden;
+}
+
+
+/* ---------- 13. Dibujo que se traza solo al verse ---------- */
+
+.trazo > * {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.con-js .trazo > * {
+  stroke-dasharray: 1 2;
+  transition: stroke-dashoffset 1s var(--curva-salida);
+}
+
+.con-js .trazo:not(.esta-visto) > * {
+  stroke-dashoffset: 1.1;
+}
+
+.con-js .trazo.esta-visto > :nth-child(n + 3) { transition-delay: .35s; }
+.con-js .trazo.esta-visto > :last-child { transition-delay: .8s; }
+
+
+/* ---------- 14. Golpazo: un golpe de manga a pantalla completa ---------- */
+
+.golpazo {
+  position: fixed;
+  z-index: 30;
+  inset: 0;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: var(--color-fondo);
+  pointer-events: none;
+  animation: golpazo 1.3s ease-out both;
+}
+
+/* Las líneas de velocidad */
+.golpazo::before {
+  --mascara: radial-gradient(closest-side, transparent 42%, #000 66%);
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background: repeating-conic-gradient(
+    from 3deg,
+    var(--color-texto) 0 1.1deg,
+    transparent 1.1deg 4.3deg,
+    var(--color-verde) 4.3deg 4.9deg,
+    transparent 4.9deg 7.7deg
+  );
+  -webkit-mask-image: var(--mascara);
+  mask-image: var(--mascara);
+}
+
+.golpazo__cara {
+  position: relative;
+  width: min(62vw, 56vh);
+  animation: golpazo-cara .5s cubic-bezier(.1, .9, .2, 1) both;
+}
+
+.golpazo__grito {
+  position: absolute;
+  top: 9%;
+  right: 8%;
+  color: #fff;
+  font: 900 clamp(48px, 9vw, 130px)/1 "Yu Gothic", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  writing-mode: vertical-rl;
+  -webkit-text-stroke: 3px var(--color-fondo);
+  transform: rotate(6deg);
+}
+
+@keyframes golpazo {
+  0% { opacity: 0; }
+  8%, 72% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes golpazo-cara {
+  from { transform: scale(.35); }
+}

@@ -1,0 +1,679 @@
+/* =========================================================
+   INICIO (solo index.html)
+   Los apartados de la portada hacia abajo, en el mismo orden
+   en que salen en la página.
+
+   1. Quién soy          5. Acompáñame
+   2. La fórmula         6. Blog
+   3. Resultados         7. Instagram
+   4. Mi equipo          8. La marca
+   ========================================================= */
+
+
+/* ---------- 1. Quién soy ---------- */
+
+.quien-soy {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(28px, 4vw, 60px);
+  align-items: center;
+}
+
+.quien-soy__foto {
+  width: 100%;
+  aspect-ratio: 8 / 9;
+  border-radius: var(--radio);
+  object-fit: cover;
+}
+
+.quien-soy__texto {
+  --texto-parrafo: var(--texto-grande);
+  --ancho-parrafo: 46ch;
+}
+
+.quien-soy__texto h2 {
+  margin-bottom: 20px;
+}
+
+.quien-soy__texto p {
+  margin-bottom: 28px;
+}
+
+.quien-soy__texto p + p {
+  margin-top: -14px;
+}
+
+@media (max-width: 1100px) {
+  .quien-soy {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .quien-soy__foto {
+    grid-row: 1;
+  }
+
+  .quien-soy__texto {
+    grid-row: 2;
+    grid-column: 1 / 3;
+  }
+}
+
+@media (max-width: 760px) {
+  .quien-soy {
+    gap: 26px 12px;
+  }
+
+  .quien-soy__foto {
+    aspect-ratio: 4 / 5;
+  }
+}
+
+
+/* ---------- 2. La fórmula ---------- */
+
+.formula__resumen {
+  max-width: 62ch;
+  margin: clamp(20px, 2.2vw, 30px) 0 var(--hueco-bloque);
+  font-size: var(--texto-medio);
+}
+
+.formula__resumen b {
+  color: var(--color-verde);
+}
+
+.formula .sesiones {
+  margin: 8px 0 36px;
+}
+
+.formula .secreto {
+  margin-bottom: 34px;
+}
+
+
+/* ---------- 3. Resultados ---------- */
+
+.resultados h2 {
+  margin-bottom: 22px;
+}
+
+.resultados__subtitulo {
+  display: block;
+  margin-top: 10px;
+  color: var(--color-verde);
+  font: 600 clamp(1.125rem, 1.5vw, 1.375rem)/1.2 var(--letra-texto);
+  text-transform: none;
+}
+
+.resultados .entradilla {
+  margin: 0 0 clamp(30px, 3.6vw, 52px);
+}
+
+/* Las dos cifras grandes y la gradilla con una probeta por victoria */
+.cifras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px clamp(36px, 6vw, 96px);
+  margin-bottom: var(--hueco-bloque);
+}
+
+.cifra {
+  color: var(--color-titular);
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+}
+
+.cifra__numero {
+  display: block;
+  color: var(--color-verde);
+  font: 400 clamp(88px, 13vw, 190px)/.95 var(--letra-titular);
+}
+
+.cifra--total .cifra__numero {
+  color: #fff;
+}
+
+/* Las cuatro finalizaciones */
+.clips {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 1.4vw, 20px);
+  margin-bottom: clamp(40px, 5vw, 72px);
+}
+
+/* Dos columnas: el grappling de ahora y el K-1 de antes */
+.palmares {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 5vw, 80px);
+}
+
+.palmares__foto {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 26px;
+  border-radius: var(--radio);
+  object-fit: cover;
+}
+
+.palmares__titulo {
+  padding-bottom: 16px;
+  border-bottom: 3px solid var(--color-verde);
+  color: var(--color-verde);
+}
+
+.palmares__lista {
+  list-style: none;
+}
+
+/* Los de antes, un punto más apagados */
+.palmares--antes {
+  --color-logro: var(--color-texto);
+}
+
+.palmares--antes .palmares__titulo {
+  border-color: var(--color-linea);
+  color: var(--color-suave);
+}
+
+.logro {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--color-linea);
+}
+
+.logro__titulo {
+  display: block;
+  color: var(--color-logro, var(--color-titular));
+  font: 400 var(--titulo-dato)/1.1 var(--letra-titular);
+  text-transform: uppercase;
+}
+
+.logro__detalle {
+  color: var(--color-suave);
+}
+
+/* El cinturón y la medalla comparten eje: la primera columna mide siempre
+   lo que ocupa el título más largo. */
+.logro--con-dibujo {
+  display: grid;
+  grid-template-columns: minmax(0, calc(var(--titulo-dato) * 9.7)) clamp(28px, 2.4vw, 34px);
+  column-gap: clamp(10px, 1.4vw, 20px);
+  align-items: center;
+}
+
+.logro--con-dibujo .logro__detalle {
+  grid-column: 1 / -1;
+}
+
+.cinturon,
+.medalla {
+  justify-self: center;
+  max-width: none;
+  height: auto;
+}
+
+.cinturon {
+  width: clamp(66px, 6.2vw, 88px);
+  fill: none;
+  stroke: var(--color-oro);
+  stroke-width: 1.6;
+}
+
+.cinturon__cuero {
+  fill: var(--color-fondo);
+  stroke-width: 2;
+}
+
+.medalla {
+  width: clamp(28px, 2.4vw, 34px);
+  margin: -8px 0;
+  fill: var(--color-fondo);
+  stroke: var(--color-plata);
+  stroke-width: 1.8;
+}
+
+.medalla__cinta {
+  fill: var(--color-panel);
+  stroke-width: 1.4;
+}
+
+.medalla__globo {
+  fill: none;
+  stroke-width: 1.1;
+  opacity: .6;
+}
+
+.medalla__puesto {
+  fill: none;
+  stroke-width: 2.6;
+}
+
+@media (max-width: 760px) {
+  .clips {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .palmares {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 350px) {
+  .cinturon {
+    width: 38px;
+  }
+}
+
+
+/* ---------- 4. Mi equipo ---------- */
+
+.equipo {
+  --texto-parrafo: var(--texto-grande);
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(28px, 6vw, 100px);
+  align-items: center;
+}
+
+.equipo h2 {
+  margin-bottom: 20px;
+  font-size: var(--titulo-apartado);
+}
+
+.equipo__escudo {
+  width: min(100%, 230px);
+  margin: 0 0 32px;
+}
+
+.equipo__foto img {
+  width: 100%;
+  border-radius: var(--radio);
+}
+
+.equipo__foto figcaption {
+  margin-top: 12px;
+  font-size: 1rem;
+  opacity: .75;
+}
+
+@media (max-width: 760px) {
+  .equipo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .equipo__escudo {
+    width: 190px;
+  }
+}
+
+
+/* ---------- 5. Acompáñame en mi camino ---------- */
+
+.acompaname {
+  position: relative;
+  overflow: hidden;
+  background: var(--degradado-tanque);
+}
+
+.acompaname .zona {
+  position: relative;
+}
+
+.acompaname__foto {
+  --mascara: linear-gradient(90deg, transparent, #000 42%);
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 46%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  filter: sepia(.35) hue-rotate(112deg) brightness(.86);
+  -webkit-mask-image: var(--mascara);
+  mask-image: var(--mascara);
+}
+
+.acompaname h2 {
+  max-width: 14ch;
+  font-size: clamp(44px, 8vw, 124px);
+}
+
+.acompaname__lema {
+  max-width: 26ch;
+  margin: clamp(20px, 2.4vw, 34px) 0 clamp(30px, 3.4vw, 48px);
+  color: var(--color-verde);
+  font: 400 clamp(28px, 4.2vw, 62px)/1.1 var(--letra-titular);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+@media (max-width: 760px) {
+  .acompaname .zona {
+    padding-top: 0;
+  }
+
+  .acompaname__foto {
+    --mascara: linear-gradient(#000 55%, transparent);
+    position: static;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    margin-bottom: -64px;
+  }
+}
+
+
+/* ---------- 6. Blog ---------- */
+
+.blog,
+.instagram {
+  position: relative;
+}
+
+.entradas {
+  margin: clamp(28px, 3vw, 44px) 0 clamp(44px, 5vw, 72px);
+}
+
+.entrada {
+  display: block;
+  text-decoration: none;
+}
+
+.entrada__foto {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 20px;
+  border-radius: var(--radio);
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+
+.entrada__titulo {
+  margin-bottom: 10px;
+  transition: color .15s;
+}
+
+.entrada__resumen {
+  color: var(--color-suave);
+}
+
+.entrada__leer {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  color: #fff;
+  font-weight: 600;
+}
+
+.entrada:active .entrada__titulo,
+.entrada__leer:active {
+  color: var(--color-verde);
+}
+
+/* Lista de técnicas, con enlace a su reel */
+.tecnicas {
+  margin-top: 24px;
+  border-top: 1px solid var(--color-linea);
+  list-style: none;
+}
+
+.tecnica {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--color-linea);
+  color: #fff;
+  font-size: clamp(1.1875rem, 2vw, 1.5rem);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.tecnica__nombre {
+  margin-right: auto;
+  font-weight: 600;
+}
+
+.tecnica__accion {
+  color: var(--color-suave);
+  font-size: 1.0625rem;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.tecnica:active {
+  color: var(--color-verde);
+}
+
+/* El matraz que se llena al ir a leer */
+.matraz {
+  flex: none;
+  align-self: center;
+  width: 20px;
+}
+
+.matraz__nivel {
+  fill: var(--color-verde);
+  transform: scaleY(.25);
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform .35s var(--curva-liquido);
+}
+
+:is(.entrada, .tecnica):is(:focus-visible, :active) .matraz__nivel {
+  transform: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .entrada:hover .entrada__titulo,
+  .entrada__leer:hover,
+  .tecnica:hover {
+    color: var(--color-verde);
+  }
+
+  .entrada:hover .entrada__foto {
+    filter: grayscale(1);
+  }
+
+  :is(.entrada, .tecnica):hover .matraz__nivel {
+    transform: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .tecnica {
+    flex-wrap: wrap;
+    gap: 2px 14px;
+  }
+
+  .tecnica__nombre {
+    flex: 1 1 70%;
+  }
+
+  .tecnica__accion {
+    padding-left: 34px;
+  }
+}
+
+/* Huellas mojadas: van hacia la marca, un paso detrás de otro */
+.rastro {
+  position: absolute;
+  top: clamp(2px, .8vw, 12px);
+  right: var(--margen-lateral);
+  overflow: visible;
+  width: min(22%, 236px);
+  height: auto;
+  color: var(--color-agua);
+  opacity: .8;
+  transform: rotate(4deg);
+}
+
+.rastro--tenue {
+  top: clamp(24px, 3vw, 48px);
+  right: 9%;
+  opacity: .36;
+  transform: rotate(5deg);
+}
+
+.rastro g {
+  fill: currentColor;
+}
+
+.rastro use {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  transition: opacity .22s, transform .34s cubic-bezier(.2, 1.4, .4, 1);
+}
+
+.con-js .rastro:not(.esta-visto) use {
+  opacity: 0;
+  transform: scale(1.7);
+  transition: none;
+}
+
+.rastro g:nth-child(2) use { transition-delay: .36s; }
+.rastro g:nth-child(3) use { transition-delay: .72s; }
+.rastro g:nth-child(4) use { transition-delay: 1.08s; }
+.rastro g:nth-child(5) use { transition-delay: 1.44s; }
+.rastro g:nth-child(6) use { transition-delay: 1.8s; }
+
+@media (max-width: 760px) {
+  .rastro {
+    top: 8px;
+    width: 25%;
+  }
+
+  .rastro--tenue {
+    top: 22px;
+    right: 6%;
+    width: 38%;
+  }
+}
+
+
+/* ---------- 7. Instagram ---------- */
+
+.instagram h2 {
+  margin-bottom: clamp(28px, 3vw, 44px);
+}
+
+.muro {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.muro img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 4px;
+  object-fit: cover;
+  transition: opacity .2s;
+}
+
+.muro:active img {
+  opacity: .7;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .muro:hover img:not(:hover) {
+    opacity: .5;
+  }
+}
+
+@media (max-width: 760px) {
+  .muro {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+}
+
+
+/* ---------- 8. La marca ---------- */
+
+.marca {
+  background: var(--degradado-tanque);
+}
+
+.marca .zona {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(28px, 5vw, 80px);
+  align-items: center;
+}
+
+.marca__texto {
+  max-width: 34ch;
+  margin: 18px 0 28px;
+  font-size: 1.25rem;
+}
+
+.marca__frascos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(14px, 2vw, 28px);
+}
+
+/* Un tanque con el duende dentro. Aguanta dos golpes: al tercero se rompe
+   (js/componentes.js, clase Frasco). */
+.frasco {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 4;
+  padding: 12%;
+  border: 3px solid var(--color-vidrio);
+  border-bottom: 22px solid var(--color-metal);
+  border-radius: 999px 999px 14px 14px;
+  background: linear-gradient(90deg, #17695E, #3FB59F 48%, #17695E);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.frasco__duende {
+  width: 100%;
+  transition: transform .3s var(--curva-salida);
+}
+
+.frasco:active .frasco__duende {
+  transform: scale(.96);
+}
+
+/* La grieta, más marcada con cada golpe */
+.frasco::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(../img/dibujos/grieta.svg) 50% 30% / 110% auto no-repeat;
+  opacity: 0;
+}
+
+.frasco[data-golpes="1"]::after { opacity: .35; }
+.frasco[data-golpes="2"]::after { opacity: .75; }
+.frasco[data-golpes="3"]::after { opacity: 1; }
+
+.frasco.esta-temblando {
+  animation: temblar .28s linear;
+}
+
+@keyframes temblar {
+  20% { transform: translateX(-5px) rotate(-1.2deg); }
+  50% { transform: translateX(4px) rotate(1deg); }
+  80% { transform: translateX(-2px); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .frasco:hover .frasco__duende {
+    transform: translateY(-6px) rotate(-3deg);
+  }
+}
+
+@media (max-width: 760px) {
+  .marca .zona {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

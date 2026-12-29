@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'; require-trusted-types-for 'script'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Preparación física para grappling, mi rutina y mi fórmula</title>
+
+  <meta name="description" content="Así entreno para competir en grappling no-gi: rutina de pesas, jiu-jitsu ecológico (CLA), judo y wrestling, y las pruebas con las que me mido.">
+  <link rel="canonical" href="https://warlk.github.io/GOBLIN-GRAPPLER-WEB/como-entreno">
+  <meta property="og:url" content="https://warlk.github.io/GOBLIN-GRAPPLER-WEB/como-entreno">
+
+  <!-- Al compartir el enlace -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="Goblin Grappler">
+  <meta property="og:title" content="Preparación física para grappling, mi rutina y mi fórmula">
+  <meta property="og:description" content="Así entreno para competir en grappling no-gi: rutina de pesas, jiu-jitsu ecológico (CLA), judo y wrestling, y las pruebas con las que me mido.">
+  <meta property="og:image" content="https://warlk.github.io/GOBLIN-GRAPPLER-WEB/img/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Un duende dormido en una cápsula de laboratorio, con el nombre Goblin Grappler">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <meta name="theme-color" content="#061412">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="icon" type="image/png" sizes="192x192" href="img/icono.png">
+  <link rel="apple-touch-icon" href="img/icono-movil.png">
+
+  <!-- Lo primero que se ve, se pide antes -->
+  <link rel="preload" href="letra/GoblinLab.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="letra/Barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/formula.css">
+  <link rel="stylesheet" href="css/utilidades.css">
+
+  <!-- Ficha para los buscadores -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "mainEntityOfPage": "https://warlk.github.io/GOBLIN-GRAPPLER-WEB/como-entreno",
+    "headline": "La fórmula secreta",
+    "description": "Así entreno para competir en grappling no-gi: rutina de pesas, jiu-jitsu ecológico (CLA), judo y wrestling, y las pruebas con las que me mido.",
+    "inLanguage": "es",
+    "datePublished": "2026-12-25",
+    "image": "https://warlk.github.io/GOBLIN-GRAPPLER-WEB/img/compartir.jpg",
+    "author": {
+      "@type": "Person",
+      "name": "Álvaro",
+      "url": "https://warlk.github.io/GOBLIN-GRAPPLER-WEB/mi-historia",
+      "alternateName": "Goblin Grappler",
+      "sameAs": [
+        "https://www.instagram.com/goblin.grappler/"
+      ]
+    }
+  }
+  </script>
+</head>
+<body id="arriba">
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<!-- CABECERA: la misma en todas. aria-current marca el apartado de esta página -->
+<header class="cabecera" data-componente="barra-lectura">
+  <a class="cabecera__marca" href="/GOBLIN-GRAPPLER-WEB/"><img src="img/cara-mini.webp" width="220" height="214" alt="Goblin Grappler, inicio"></a>
+  <nav class="cabecera__menu" aria-label="Principal" data-componente="menu-activo">
+    <a href="/GOBLIN-GRAPPLER-WEB/#historia">Historia</a>
+    <a href="/GOBLIN-GRAPPLER-WEB/#metodo" aria-current="true">Fórmula</a>
+    <a href="/GOBLIN-GRAPPLER-WEB/#palmares">Resultados</a>
+    <a href="/GOBLIN-GRAPPLER-WEB/#blog">Blog</a>
+    <a href="/GOBLIN-GRAPPLER-WEB/#marca">Marca</a>
+  </nav>
+  <a class="boton boton--vacio cabecera__instagram" href="https://www.instagram.com/goblin.grappler/" aria-label="Instagram, @goblin.grappler">
+    <svg class="icono" viewBox="0 0 20 20" aria-hidden="true">
+      <g id="icono-instagram"><rect x="2" y="2" width="16" height="16" rx="4.5"/><circle cx="10" cy="10" r="3.7"/><path d="M14.7 5.3h.01"/></g>
+    </svg>
+  </a>
+</header>
+
+<!-- DIBUJOS que se repiten: se guardan aquí una vez y se ponen con <use> -->
+<svg class="dibujos" aria-hidden="true">
+  <defs>
+    <!-- Probeta -->
+    <path id="probeta-fondo" class="vidrio__fondo" d="M0 12v118a15 15 0 0 0 30 0V12"/>
+    <g id="probeta-vidrio">
+      <path class="vidrio" d="M-3 12h36M0 12v118a15 15 0 0 0 30 0V12"/>
+      <path class="vidrio__brillo" d="M7 24v84"/>
+    </g>
+    <clipPath id="probeta-interior"><path d="M0 12v118a15 15 0 0 0 30 0V12Z"/></clipPath>
+
+    <!-- Clip de las hojas de la rutina -->
+    <path id="clip-de-hoja" d="M17 14v25a6 6 0 0 1-12 0V11a4 4 0 0 1 8 0v26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+  </defs>
+</svg>
+
+<main id="contenido" class="plan">
+
+<!-- PRESENTACIÓN Y ESTUDIOS -->
+<section class="zona">
+  <p class="aviso"><svg viewBox="0 0 16 20" aria-hidden="true"><path d="M4 9V6a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="1" y="9" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 12.5v3" stroke="#061412" stroke-width="2" stroke-linecap="round"/></svg>Solo personal autorizado</p>
+  <h1>La fórmula secreta <span class="sello">Confidencial</span></h1>
+  <p class="entradilla">Así me preparo para competir en grappling <span class="sin-partir">no-gi:</span> lo que exige un combate, lo que trabajo en el gimnasio y cuántas sesiones hacen falta.</p>
+
+  <h2 class="plan__titulo-menor">Mis estudios</h2>
+  <ul class="estudios rejilla">
+    <li class="estudio">
+      <b class="estudio__nombre">TSAF</b>
+      <span class="estudio__detalle">Técnico Superior en Acondicionamiento Físico. En proceso, lo estoy estudiando ahora</span>
+    </li>
+    <li class="estudio">
+      <b class="estudio__nombre">Especialización</b>
+      <span class="estudio__detalle">Coach deportivo. También en proceso</span>
+    </li>
+    <li class="estudio">
+      <b class="estudio__nombre">BJJ Fanatics</b>
+      <span class="estudio__detalle">Donde estudio jiu-jitsu moderno</span>
+    </li>
+  </ul>
+
+  <div class="pilares rejilla rejilla--2">
+    <div>
+      <h3>Pesas</h3>
+      <p>Trabajo fuerza, potencia y resistencia de agarre, sin buscar masa. Uso movimientos que luego me sirven en el combate. Si los domino y voy subiendo cargas, tengo más potencia y me lesiono menos.</p>
+    </div>
+    <div>
+      <h3>Jiu-jitsu ecológico</h3>
+      <p>Entreno con el CLA (constraints-led approach), un enfoque basado en restricciones. Cambian las reglas, el espacio o el objetivo, tu compañero se resiste y la solución la tienes que encontrar tú.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EL COMBATE EN CIFRAS -->
+<section class="banda">
+  <div class="zona">
+    <h2>El combate en cifras</h2>
+    <div class="rejilla rejilla--4">
+      <p><b class="dato__numero">4-5 min</b> Lo que suele durar un combate en una competición regional</p>
+      <p><b class="dato__numero">5-10 min</b> Lo que marca el reglamento, según sea IBJJF o ADCC, la categoría y el combate</p>
+      <p><b class="dato__numero">4-5+</b> Combates en un mismo día. Lo difícil es que se van acumulando</p>
+      <p><b class="dato__numero">5-20+ min</b> Lo que descansas entre combates. Depende de la organización</p>
+    </div>
+
+    <figure class="monitor" data-componente="al-verse">
+      <svg viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+        <path vector-effect="non-scaling-stroke" d="M0 100H70L82 22H112L124 100H220L232 22H262L274 100H370L382 22H412L424 100H520L532 22H562L574 100H670L682 22H712L724 100H820L832 22H862L874 100H970L982 22H1012L1024 100H1118L1126 62L1102 26L1132 42Q1146 26 1160 42L1190 26L1166 62L1174 100H1200"/>
+      </svg>
+      <figcaption>Son ráfagas de 2 a 5 segundos a máxima intensidad cada 20 o 30 de trabajo más suave.</figcaption>
+    </figure>
+
+    <div class="rejilla">
+      <div class="ficha">
+        <img class="ficha__dibujo" src="img/dibujos/explota.svg" loading="lazy" width="96" height="104" alt="">
+        <h3>Explota</h3>
+        <p>Es el sistema anaeróbico aláctico. Lo uso en un derribo, un escape o una finalización de 3 a 5 segundos.</p>
+      </div>
+      <div class="ficha">
+        <img class="ficha__dibujo" src="img/dibujos/sostiene.svg" loading="lazy" width="96" height="104" alt="">
+        <h3>Sostiene</h3>
+        <p>Es el glucolítico. Aguanta las acciones repetidas y la tensión del agarre.</p>
+      </div>
+      <div class="ficha">
+        <img class="ficha__dibujo" src="img/dibujos/recupera.svg" loading="lazy" width="96" height="104" alt="">
+        <h3>Recupera</h3>
+        <p>Es el oxidativo. Te recupera durante el combate y entre uno y otro.</p>
+      </div>
+    </div>
+    <p class="nota">Los tres trabajan a la vez, y el aeróbico es el que te deja repetir las ráfagas.</p>
+  </div>
+</section>
+
+<!-- QUÉ TRABAJO -->
+<section class="zona">
+  <h2>Qué trabajo</h2>
+  <ul class="niveles">
+    <li class="nivel nivel--100">
+      <b class="nivel__nombre">Fuerza</b>
+      <i class="nivel__barra"></i>
+      <span>Muy alta. La necesito para el agarre, el control, los derribos y las finalizaciones.</span>
+    </li>
+    <li class="nivel nivel--80">
+      <b class="nivel__nombre">Resistencia</b>
+      <i class="nivel__barra"></i>
+      <span>Alta. Para repetir ráfagas y aguantar 4-5 combates o más.</span>
+    </li>
+    <li class="nivel nivel--80">
+      <b class="nivel__nombre">Velocidad y potencia</b>
+      <i class="nivel__barra"></i>
+      <span>Alta. Lo que decide un combate dura de 3 a 5 segundos.</span>
+    </li>
+    <li class="nivel nivel--60">
+      <b class="nivel__nombre">Movilidad</b>
+      <i class="nivel__barra"></i>
+      <span>Media-alta. Para guardias, escapes y fugas de cadera. Depende de cómo pelees.</span>
+    </li>
+  </ul>
+
+  <h3>Cómo lo trabajo</h3>
+  <table class="tabla">
+    <thead>
+      <tr><th scope="col">Capacidad</th><th scope="col">Método</th><th scope="col">Ejercicios</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Fuerza máxima</th>
+        <td>3-5 repeticiones al 80-90&nbsp;% del 1RM, con <span class="sin-partir">2-3 min</span> de descanso</td>
+        <td>Sentadilla Zercher o trasera, trap bar, dominadas lastradas, press inclinado</td>
+      </tr>
+      <tr>
+        <th scope="row">Potencia</th>
+        <td>Saltos, KB swing y cargadas a máxima velocidad</td>
+        <td>Cargada cross, saltos a cajón, KB swing</td>
+      </tr>
+      <tr>
+        <th scope="row">Resistencia a la fuerza</th>
+        <td>Isométricos con peso y fuerza de agarre</td>
+        <td>Farmer walk, toalla en barra, dominadas</td>
+      </tr>
+      <tr>
+        <th scope="row">Aeróbica y láctica</th>
+        <td>Intervalos de 15/15 o 10/12, o 500&nbsp;m en&nbsp;remo o&nbsp;ski</td>
+        <td>Remo, ski, air bike o carrera, fijándome en la respiración cuando estoy cansado</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- LOS INGREDIENTES -->
+<section class="banda">
+  <div class="zona">
+    <h2>Los ingredientes</h2>
+    <div class="ingrediente">
+      <div>
+        <h3 class="ingrediente__nombre">Jiu-jitsu</h3>
+        <p class="ingrediente__dosis">6 sesiones y <span class="sin-partir">14 horas</span> a la semana</p>
+        <p>Es la parte importante de la fórmula. Cuatro sesiones son de dos horas y media y las otras dos, de dos horas.</p>
+      </div>
+      <svg class="gradilla" viewBox="0 0 320 176" role="img" aria-label="Una gradilla con 6 probetas, una por sesión. Las 4 más llenas son las de dos horas y media." data-componente="al-verse">
+        <path class="gradilla__barra" d="M4 128h312v10H4Z"/>
+        <g class="gradilla__probeta" transform="translate(20 0)"><use href="#probeta-fondo"/><g clip-path="url(#probeta-interior)"><rect class="liquido" y="36" width="30" height="120"/></g><use href="#probeta-vidrio"/></g>
+        <g class="gradilla__probeta" transform="translate(70 0)"><use href="#probeta-fondo"/><g clip-path="url(#probeta-interior)"><rect class="liquido" y="36" width="30" height="120"/></g><use href="#probeta-vidrio"/></g>
+        <g class="gradilla__probeta" transform="translate(120 0)"><use href="#probeta-fondo"/><g clip-path="url(#probeta-interior)"><rect class="liquido" y="36" width="30" height="120"/></g><use href="#probeta-vidrio"/></g>
+        <g class="gradilla__probeta" transform="translate(170 0)"><use href="#probeta-fondo"/><g clip-path="url(#probeta-interior)"><rect class="liquido" y="36" width="30" height="120"/></g><use href="#probeta-vidrio"/></g>
+        <g class="gradilla__probeta" transform="translate(220 0)"><use href="#probeta-fondo"/><g clip-path="url(#probeta-interior)"><rect class="liquido" y="58" width="30" height="120"/></g><use href="#probeta-vidrio"/></g>
+        <g class="gradilla__probeta" transform="translate(270 0)"><use href="#probeta-fondo"/><g clip-path="url(#probeta-interior)"><rect class="liquido" y="58" width="30" height="120"/></g><use href="#probeta-vidrio"/></g>
+        <path class="gradilla__barra" d="M4 62h312v12H4Z"/>
+        <path class="gradilla__barra" d="M4 56h9v114H4ZM307 56h9v114h-9ZM0 166h320v8H0Z"/>
+      </svg>
+    </div>
+    <ul class="sesiones">
+      <li class="sesion">
+        <img class="sesion__dibujo" src="img/dibujos/pesas.svg" loading="lazy" width="96" height="122" alt="">
+        <div>
+          <b class="sesion__nombre">Pesas</b>
+          <span class="sesion__detalle">Fuerza, potencia y resistencia</span>
+        </div>
+      </li>
+      <li class="sesion">
+        <img class="sesion__dibujo" src="img/dibujos/judo.svg" loading="lazy" width="96" height="122" alt="">
+        <div>
+          <b class="sesion__nombre">Judo y wrestling</b>
+          <span class="sesion__detalle">2 sesiones por semana</span>
+        </div>
+      </li>
+      <li class="sesion">
+        <img class="sesion__dibujo" src="img/dibujos/tecnica.svg" loading="lazy" width="96" height="122" alt="">
+        <div>
+          <b class="sesion__nombre">Técnica y drilling</b>
+          <span class="sesion__detalle">Para derribos y escapes rápidos</span>
+        </div>
+      </li>
+      <li class="sesion">
+        <img class="sesion__dibujo" src="img/dibujos/sparring.svg" loading="lazy" width="96" height="122" alt="">
+        <div>
+          <b class="sesion__nombre">Sparring</b>
+          <span class="sesion__detalle">Suave, medio y fuerte</span>
+        </div>
+      </li>
+      <li class="sesion">
+        <img class="sesion__dibujo" src="img/dibujos/openmat.svg" loading="lazy" width="96" height="122" alt="">
+        <div>
+          <b class="sesion__nombre">Open mat</b>
+          <span class="sesion__detalle">Luchas y revisión de técnicas</span>
+        </div>
+      </li>
+      <li class="sesion">
+        <img class="sesion__dibujo" src="img/dibujos/movilidad.svg" loading="lazy" width="96" height="122" alt="">
+        <div>
+          <b class="sesion__nombre">Movilidad</b>
+          <span class="sesion__detalle">Suave y para calentar</span>
+        </div>
+      </li>
+    </ul>
+    <p class="secreto">Ingrediente secreto: <button type="button" class="secreto__palabra" data-componente="secreto" aria-label="Destapar el ingrediente secreto">LA CONSTANCIA</button> <small class="secreto__ayuda">Toca para destaparlo</small></p>
+  </div>
+</section>
+
+<!-- MI RUTINA -->
+<section class="zona">
+  <h2>Mi rutina</h2>
+  <div class="rutina">
+    <div class="rutina__hoja">
+      <svg class="rutina__clip" viewBox="0 0 22 52" aria-hidden="true"><use href="#clip-de-hoja"/></svg>
+      <h3>Sesión A</h3>
+      <p>Fuerza y potencia</p>
+      <ul class="rutina__ejercicios">
+        <li>KB swing <b>4 x 15</b></li>
+        <li>Sentadilla trasera <b>4 x 8</b></li>
+        <li>Dominadas o jalón <b>3 x 8-10</b></li>
+        <li>Press militar <b>3 x 8</b></li>
+        <li>Extensión de tríceps <b>3 x 10-12</b></li>
+        <li>Farmer carry <b>3 x 40 seg</b></li>
+      </ul>
+    </div>
+    <div class="rutina__hoja">
+      <svg class="rutina__clip" viewBox="0 0 22 52" aria-hidden="true"><use href="#clip-de-hoja"/></svg>
+      <h3>Sesión B</h3>
+      <p>Fuerza y resistencia, antes del sparring</p>
+      <ul class="rutina__ejercicios">
+        <li>Peso muerto rumano <b>3 x 8</b></li>
+        <li>Sentadilla búlgara <b>3 x 8</b></li>
+        <li>Remo en polea <b>3 x 10</b></li>
+        <li>Push press (cargadas) <b>3 x 6</b></li>
+        <li>Press inclinado <b>3 x 10</b></li>
+        <li>Extensión de tríceps <b>3 x 10-12</b></li>
+      </ul>
+    </div>
+  </div>
+  <p class="nota">Dejo 72 horas entre las dos sesiones porque en las dos hay pierna. La fuerza la hago antes del tatami, nunca después de un sparring duro.</p>
+
+  <h3>Lo que controlo</h3>
+  <dl class="control rejilla rejilla--4">
+    <div>
+      <dt>Intensidad</dt>
+      <dd>70-90&nbsp;% del 1RM. En resistencia, no paso del 60&nbsp;% para no acumular fatiga.</dd>
+    </div>
+    <div>
+      <dt>Volumen</dt>
+      <dd>3-4 series de 8 a 12 repeticiones, cuidando mucho la técnica.</dd>
+    </div>
+    <div>
+      <dt>Descanso</dt>
+      <dd>2-3&nbsp;min entre series pesadas. En resistencia, 10-15&nbsp;s como mucho, parecido a lo que hay entre acciones de un combate.</dd>
+    </div>
+    <div>
+      <dt>Velocidad</dt>
+      <dd>Busco ser explosivo. Si cae un <span class="sin-partir">10-20 %</span>, paro, porque no he descansado lo suficiente.</dd>
+    </div>
+  </dl>
+  <p class="nota">No llego al fallo ni al 100&nbsp;%, reservo energía para el tatami.</p>
+</section>
+
+<!-- LA TEMPORADA -->
+<section class="banda">
+  <div class="zona">
+    <h2>La temporada</h2>
+    <div class="rejilla">
+      <div class="ficha">
+        <b class="dato__numero">3 sesiones</b>
+        <h3>Fuera de temporada</h3>
+        <p>Es el momento de ganar fuerza máxima, masa y resistencia, con más volumen.</p>
+      </div>
+      <div class="ficha">
+        <b class="dato__numero">2 sesiones</b>
+        <h3>Compitiendo</h3>
+        <p>Menos volumen y más intensidad, con fuerza máxima y potencia.</p>
+      </div>
+      <div class="ficha">
+        <b class="dato__numero">1-2 sesiones</b>
+        <h3>Antes de un torneo</h3>
+        <p>Solo mantener, con menos volumen.</p>
+      </div>
+    </div>
+
+    <div class="consejos rejilla">
+      <div class="ficha">
+        <h3>Cerca del torneo</h3>
+        <ul>
+          <li>1 o 2 semanas antes: volumen de&nbsp;gimnasio medio-bajo</li>
+          <li>1 semana antes: última sesión pesada</li>
+          <li>3 o 4 días antes: potencia ligera y sistemas energéticos</li>
+          <li>El día antes: movilidad y descanso activo</li>
+        </ul>
+      </div>
+      <div class="ficha">
+        <h3>Contra la fatiga</h3>
+        <ul>
+          <li>Fuerza antes del tatami, nunca tras un sparring duro</li>
+          <li>Un día de descanso</li>
+          <li>Dormir bien y escuchar al cuerpo</li>
+          <li>Siesta, si puedo y me hace falta</li>
+        </ul>
+      </div>
+      <div class="ficha">
+        <h3>Contra las lesiones</h3>
+        <ul>
+          <li>Fuerza de hombro, codo y agarre</li>
+          <li>Isquios fuertes y rodilla estable</li>
+          <li>Movilidad de cadera y columna torácica</li>
+          <li>No excederme con el sparring</li>
+          <li>Hacer tap a tiempo</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CÓMO SÉ SI FUNCIONA -->
+<section class="zona">
+  <h2>Cómo sé si funciona</h2>
+  <div class="rejilla">
+    <div class="ficha">
+      <h3>Medir</h3>
+      <p>Hago las mismas pruebas antes y después de cada bloque de 1 o 2 meses.</p>
+    </div>
+    <div class="ficha">
+      <h3>Comparar</h3>
+      <p>Miro el peso y la potencia de un bloque y de otro.</p>
+    </div>
+    <div class="ficha">
+      <h3>Confirmar</h3>
+      <p>Va bien si hago más derribos y escapes, me canso menos en el sparring y mejoran los resultados.</p>
+    </div>
+  </div>
+
+  <h3>Mis pruebas</h3>
+  <table class="tabla">
+    <thead>
+      <tr><th scope="col">Capacidad</th><th scope="col">Prueba</th><th scope="col">Referencia</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Agarre</th>
+        <td>Dinamómetro de mano</td>
+        <td>48-57&nbsp;kg</td>
+      </tr>
+      <tr>
+        <th scope="row">Fuerza máxima</th>
+        <td>1RM en sentadilla, banca y dominadas</td>
+        <td>Sentadilla: 1,2-1,4 veces mi peso (65&nbsp;kg)</td>
+      </tr>
+      <tr>
+        <th scope="row">Potencia</th>
+        <td>KB swing</td>
+        <td>Unas 100 repeticiones con 12-15&nbsp;kg</td>
+      </tr>
+      <tr>
+        <th scope="row">Resistencia a la fuerza</th>
+        <td>Máximo de dominadas y suspensión</td>
+        <td>10-12 con el peso corporal</td>
+      </tr>
+      <tr>
+        <th scope="row">Aeróbica</th>
+        <td>Test de velocidad aeróbica máxima</td>
+        <td>Air bike variable, 12/12 o 10/15</td>
+      </tr>
+      <tr>
+        <th scope="row">Movilidad</th>
+        <td>90/90, gato, vaca, extensión y rotación de cadera</td>
+        <td>Como calentamiento articular, siempre que puedo</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="destaca">Si suben los números pero no mejoro en el sparring, cambio el programa.</p>
+  <p class="botonera">
+    <a class="boton" href="/GOBLIN-GRAPPLER-WEB/4-combates-4-sumisiones">Lee mis 4 combates</a>
+    <a class="boton boton--vacio" href="/GOBLIN-GRAPPLER-WEB/#metodo">Volver al inicio</a>
+  </p>
+</section>
+
+</main>
+
+<!-- PIE: el mismo en todas -->
+<footer class="zona pie">
+  <p class="pie__lema">Sigue mi camino en<br><a class="color-verde" href="https://www.instagram.com/goblin.grappler/">@goblin.grappler</a></p>
+  <a class="pie__subir" href="#arriba" data-componente="al-verse">
+    <span class="pie__texto">Volver arriba</span>
+    <span class="pie__ventana"><img class="pie__duende" src="img/cara.webp" width="420" height="409" alt="" loading="lazy" decoding="async"></span>
+  </a>
+</footer>
+
+<script src="js/componentes.js" defer></script>
+</body>
+</html>

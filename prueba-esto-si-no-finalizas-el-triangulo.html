@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'; require-trusted-types-for 'script'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Cómo finalizar el triángulo en grappling · Goblin Grappler</title>
+
+  <meta name="description" content="Muchos triángulos se escapan al intentar pasar el codo. Te explico cómo lo arreglo, los 5 pasos y cómo lo usé en competición.">
+  <link rel="canonical" href="https://warlk.github.io/GOBLIN-GRAPPLER-WEB/prueba-esto-si-no-finalizas-el-triangulo">
+  <meta property="og:url" content="https://warlk.github.io/GOBLIN-GRAPPLER-WEB/prueba-esto-si-no-finalizas-el-triangulo">
+
+  <!-- Al compartir el enlace -->
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="Goblin Grappler">
+  <meta property="og:title" content="Cómo finalizar el triángulo en grappling · Goblin Grappler">
+  <meta property="og:description" content="Muchos triángulos se escapan al intentar pasar el codo. Te explico cómo lo arreglo, los 5 pasos y cómo lo usé en competición.">
+  <meta property="og:image" content="https://warlk.github.io/GOBLIN-GRAPPLER-WEB/img/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Un duende dormido en una cápsula de laboratorio, con el nombre Goblin Grappler">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <meta name="theme-color" content="#061412">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="icon" type="image/png" sizes="192x192" href="img/icono.png">
+  <link rel="apple-touch-icon" href="img/icono-movil.png">
+
+  <!-- Lo primero que se ve, se pide antes -->
+  <link rel="preload" href="letra/GoblinLab.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="letra/Barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/articulo.css">
+  <link rel="stylesheet" href="css/utilidades.css">
+
+  <!-- Ficha para los buscadores -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "mainEntityOfPage": "https://warlk.github.io/GOBLIN-GRAPPLER-WEB/prueba-esto-si-no-finalizas-el-triangulo",
+    "headline": "Mi técnica para finalizar siempre los triángulos",
+    "description": "Muchos triángulos se escapan al intentar pasar el codo. Te explico cómo lo arreglo, los 5 pasos y cómo lo usé en competición.",
+    "inLanguage": "es",
+    "datePublished": "2026-12-25",
+    "image": "https://warlk.github.io/GOBLIN-GRAPPLER-WEB/img/semis.webp",
+    "author": {
+      "@type": "Person",
+      "name": "Álvaro",
+      "url": "https://warlk.github.io/GOBLIN-GRAPPLER-WEB/mi-historia",
+      "alternateName": "Goblin Grappler",
+      "sameAs": [
+        "https://www.instagram.com/goblin.grappler/"
+      ]
+    }
+  }
+  </script>
+</head>
+<body id="arriba">
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<!-- CABECERA: la misma en todas. aria-current marca el apartado de esta página -->
+<header class="cabecera" data-componente="barra-lectura">
+  <a class="cabecera__marca" href="/GOBLIN-GRAPPLER-WEB/"><img src="img/cara-mini.webp" width="220" height="214" alt="Goblin Grappler, inicio"></a>
+  <nav class="cabecera__menu" aria-label="Principal" data-componente="menu-activo">
+    <a href="/GOBLIN-GRAPPLER-WEB/#historia">Historia</a>
+    <a href="/GOBLIN-GRAPPLER-WEB/#metodo">Fórmula</a>
+    <a href="/GOBLIN-GRAPPLER-WEB/#palmares">Resultados</a>
+    <a href="/GOBLIN-GRAPPLER-WEB/#blog" aria-current="true">Blog</a>
+    <a href="/GOBLIN-GRAPPLER-WEB/#marca">Marca</a>
+  </nav>
+  <a class="boton boton--vacio cabecera__instagram" href="https://www.instagram.com/goblin.grappler/" aria-label="Instagram, @goblin.grappler">
+    <svg class="icono" viewBox="0 0 20 20" aria-hidden="true">
+      <g id="icono-instagram"><rect x="2" y="2" width="16" height="16" rx="4.5"/><circle cx="10" cy="10" r="3.7"/><path d="M14.7 5.3h.01"/></g>
+    </svg>
+  </a>
+</header>
+
+<!-- DIBUJOS que se repiten: se guardan aquí una vez y se ponen con <use> -->
+<svg class="dibujos" aria-hidden="true">
+  <defs>
+    <path id="icono-ver" d="M8 5.5v13L19 12z"/>
+  </defs>
+</svg>
+
+<main id="contenido" class="articulo">
+  <h1>Mi técnica para finalizar siempre <span class="color-verde">los triángulos</span></h1>
+  <p class="entradilla">Primero la enseñé en un reel y después la usé en competición. Aquí tienes la explicación y cómo la aplico en pelea.</p>
+  <p class="articulo__firma">Por <a href="/GOBLIN-GRAPPLER-WEB/mi-historia">Álvaro</a>, el <time datetime="2026-12-25">25 de diciembre de&nbsp;2026</time></p>
+  <img class="articulo__foto articulo__foto--recortada foto-gris enfoque-12" src="img/semis.webp" fetchpriority="high" width="1000" height="1250" alt="Álvaro cierra el triángulo en la semifinal del All Stars">
+
+  <h2>Por qué se escapa el triángulo</h2>
+  <p>Muchas veces perdemos el triángulo intentando pasar el codo. Mientras lo llevas al otro lado, tu compañero aprovecha y se escapa.</p>
+
+  <h2>Cómo lo arreglo</h2>
+  <p>Primero controlo la cabeza y me quedo en un semitriángulo. Desde ahí busco el ángulo, con un scoop grip al interior de la pierna.</p>
+  <p>Con la cabeza controlada puedes abrir las piernas y colocarlas bien: una muerde y la otra empuja. Si llevas el empeine detrás del gemelo, cierras todavía más.</p>
+  <p>Y no importa que el codo se haya quedado en el otro lado.</p>
+
+  <h2>El triángulo en 5 pasos</h2>
+  <p>En diciembre subí otro reel con el movimiento entero:</p>
+  <ol class="pasos">
+    <li>Controla la muñeca</li>
+    <li>Sube la pierna por encima del hombro</li>
+    <li>Cierra el triángulo</li>
+    <li>Gira y busca el ángulo</li>
+    <li>Tira de la cabeza y aprieta</li>
+  </ol>
+
+  <h2>En competición</h2>
+  <p>En diciembre la usé en el All Stars Madrid y gané dos combates con un triángulo. Este es el de la semifinal: fui al armbar, mi rival sacó el brazo y ahí lo cerré. <a class="color-verde" href="/GOBLIN-GRAPPLER-WEB/4-combates-4-sumisiones">Aquí cuento los cuatro combates</a>.</p>
+  <div class="clip clip--grande" data-componente="clip">
+    <video class="clip__video foto-gris" src="img/clips/triangulo-semis.mp4" width="640" height="480" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <img class="clip__foto foto-gris" src="img/clips/triangulo-semis.jpg" width="640" height="480" alt="" loading="lazy" fetchpriority="high" decoding="async">
+    <button type="button" class="clip__boton" aria-label="Ver el triángulo de la semifinal">
+      <svg class="clip__icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#icono-ver"/></svg>
+      <span class="clip__nombre">Triángulo</span>
+    </button>
+  </div>
+  <p>Pruébalo en tu próximo entreno y dime por Instagram si te ha salido.</p>
+
+  <img class="cenefa" src="img/dibujos/cenefa.svg" loading="lazy" width="518" height="47" alt="">
+  <p class="botonera">
+    <a class="boton" href="https://www.instagram.com/reel/DfNLNq9KTte/"><svg class="icono" viewBox="0 0 20 20" aria-hidden="true"><use href="#icono-instagram"/></svg>Mira el reel</a>
+    <a class="boton boton--vacio" href="https://www.instagram.com/reel/DgabqcUo2H7/">Mira los 5 pasos</a>
+  </p>
+  <p><a class="color-verde" href="/GOBLIN-GRAPPLER-WEB/#blog">Volver al blog</a></p>
+</main>
+
+<!-- PIE: el mismo en todas -->
+<footer class="zona pie">
+  <p class="pie__lema">Sigue mi camino en<br><a class="color-verde" href="https://www.instagram.com/goblin.grappler/">@goblin.grappler</a></p>
+  <a class="pie__subir" href="#arriba" data-componente="al-verse">
+    <span class="pie__texto">Volver arriba</span>
+    <span class="pie__ventana"><img class="pie__duende" src="img/cara.webp" width="420" height="409" alt="" loading="lazy" decoding="async"></span>
+  </a>
+</footer>
+
+<script src="js/componentes.js" defer></script>
+</body>
+</html>

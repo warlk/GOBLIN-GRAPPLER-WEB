@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'; require-trusted-types-for 'script'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Goblin Grappler · Grappling no-gi y jiu-jitsu, por Álvaro</title>
+
+  <meta name="description" content="Goblin Grappler es la marca personal de Álvaro, competidor de grappling no-gi. Técnicas de jiu-jitsu, cómo entreno, mis combates y mi palmarés.">
+  <link rel="canonical" href="https://warlk.github.io/GOBLIN-GRAPPLER-WEB/">
+  <meta property="og:url" content="https://warlk.github.io/GOBLIN-GRAPPLER-WEB/">
+
+  <!-- Al compartir el enlace -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="Goblin Grappler">
+  <meta property="og:title" content="Goblin Grappler · Grappling no-gi y jiu-jitsu, por Álvaro">
+  <meta property="og:description" content="Goblin Grappler es la marca personal de Álvaro, competidor de grappling no-gi. Técnicas de jiu-jitsu, cómo entreno, mis combates y mi palmarés.">
+  <meta property="og:image" content="https://warlk.github.io/GOBLIN-GRAPPLER-WEB/img/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Un duende dormido en una cápsula de laboratorio, con el nombre Goblin Grappler">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <meta name="theme-color" content="#061412">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="icon" type="image/png" sizes="192x192" href="img/icono.png">
+  <link rel="apple-touch-icon" href="img/icono-movil.png">
+
+  <!-- Lo primero que se ve, se pide antes -->
+  <link rel="preload" href="letra/GoblinLab.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="letra/Barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="img/lab-dormido.webp"
+    imagesrcset="img/lab-dormido-540.webp 540w, img/lab-dormido.webp 760w" imagesizes="(max-width:760px) 45vw, 60vw"
+    as="image" fetchpriority="high">
+  <link rel="preload" href="img/lab.webp" as="image" fetchpriority="high">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/portada.css">
+  <link rel="stylesheet" href="css/inicio.css">
+  <link rel="stylesheet" href="css/utilidades.css">
+
+  <!-- Ficha para los buscadores -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Goblin Grappler",
+        "alternateName": "goblin.grappler",
+        "url": "https://warlk.github.io/GOBLIN-GRAPPLER-WEB/",
+        "inLanguage": "es"
+      },
+      {
+        "@type": "ProfilePage",
+        "inLanguage": "es",
+        "mainEntity": {
+          "@type": "Person",
+          "name": "Álvaro",
+          "alternateName": "Goblin Grappler",
+          "url": "https://warlk.github.io/GOBLIN-GRAPPLER-WEB/",
+          "image": "https://warlk.github.io/GOBLIN-GRAPPLER-WEB/img/quien-soy.webp",
+          "description": "Competidor de grappling no-gi",
+          "knowsAbout": [
+            "Grappling",
+            "Jiu-jitsu",
+            "Preparación física"
+          ],
+          "award": [
+            "Oro en el All Stars Madrid, -64 kg, 2026",
+            "Bronce en la European Cup AEJJB, -67,5 kg, 2026",
+            "Bronce en la Ibiza Cup BJJ, -68 kg, 2025",
+            "Campeón del mundial FPLK de kickboxing, -65 kg",
+            "Subcampeón de España ISKA, -65 kg",
+            "Campeón de la velada WSFC, -62 kg"
+          ],
+          "memberOf": {
+            "@type": "SportsOrganization",
+            "name": "Splinters Jiu-Jitsu & MMA"
+          },
+          "sameAs": [
+            "https://www.instagram.com/goblin.grappler/"
+          ]
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body id="arriba">
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<!-- CABECERA: la misma en todas. aria-current marca el apartado de esta página -->
+<header class="cabecera" data-componente="barra-lectura">
+  <a class="cabecera__marca" href="/GOBLIN-GRAPPLER-WEB/"><img src="img/cara-mini.webp" width="220" height="214" alt="Goblin Grappler, inicio"></a>
+  <nav class="cabecera__menu" aria-label="Principal" data-componente="menu-activo">
+    <a href="#historia">Historia</a>
+    <a href="#metodo">Fórmula</a>
+    <a href="#palmares">Resultados</a>
+    <a href="#blog">Blog</a>
+    <a href="#marca">Marca</a>
+  </nav>
+  <a class="boton boton--vacio cabecera__instagram" href="https://www.instagram.com/goblin.grappler/" aria-label="Instagram, @goblin.grappler">
+    <svg class="icono" viewBox="0 0 20 20" aria-hidden="true">
+      <g id="icono-instagram"><rect x="2" y="2" width="16" height="16" rx="4.5"/><circle cx="10" cy="10" r="3.7"/><path d="M14.7 5.3h.01"/></g>
+    </svg>
+  </a>
+</header>
+
+<!-- DIBUJOS que se repiten: se guardan aquí una vez y se ponen con <use> -->
+<svg class="dibujos" aria-hidden="true">
+  <defs>
+    <!-- Probeta -->
+    <path id="probeta-fondo" class="vidrio__fondo" d="M0 12v118a15 15 0 0 0 30 0V12"/>
+    <g id="probeta-vidrio">
+      <path class="vidrio" d="M-3 12h36M0 12v118a15 15 0 0 0 30 0V12"/>
+      <path class="vidrio__brillo" d="M7 24v84"/>
+    </g>
+    <clipPath id="probeta-interior"><path d="M0 12v118a15 15 0 0 0 30 0V12Z"/></clipPath>
+
+    <!-- Matraz de los enlaces del blog -->
+    <path id="matraz-vidrio" class="vidrio" d="M10 2h8M11 2v9L3 26q-1 4 3 4h16q4 0 3-4L17 11V2"/>
+
+    <!-- Triángulo de ver un clip -->
+    <path id="icono-ver" d="M8 5.5v13L19 12z"/>
+
+    <!-- Huella del duende -->
+    <symbol id="huella" viewBox="0 0 60 84">
+      <path d="M21 78C12 72 16 56 14 45C12 34 18 28 30 28S49 35 46 46C43 56 41 62 40 70C38 80 28 83 21 78Z"/>
+      <ellipse cx="12" cy="24" rx="6" ry="8" transform="rotate(-24 12 24)"/>
+      <ellipse cx="25" cy="17" rx="6" ry="8.5" transform="rotate(-7 25 17)"/>
+      <ellipse cx="38" cy="18" rx="5.5" ry="8" transform="rotate(9 38 18)"/>
+      <ellipse cx="50" cy="26" rx="5" ry="7" transform="rotate(26 50 26)"/>
+      <path d="M5 14 6 5l5 7ZM21 7l3-7 3 7ZM38 8l5-7 1 8ZM53 17l7-4-2 8Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<main id="contenido">
+
+<!-- PORTADA: la cápsula. La mueve js/portada.
+     data-profundidad: cuánto se mueve la capa con el ratón.
+     data-aparta: hacia dónde se aparta cuando sale el duende. -->
+<section class="portada">
+  <div class="portada__escena">
+    <div class="laboratorio">
+      <img class="laboratorio__capa" data-profundidad=".4" src="img/lab.webp" fetchpriority="high" decoding="sync" width="2000" height="1250" alt="">
+      <div class="cientifico cientifico--izquierda" data-profundidad=".7" data-aparta="-1">
+        <img src="img/lab-doca-1.webp" width="240" height="425" alt="">
+      </div>
+      <div class="cientifico cientifico--derecha" data-profundidad=".7" data-aparta="1">
+        <img src="img/lab-docb-1.webp" width="310" height="490" alt="">
+      </div>
+      <div class="laboratorio__capa" data-profundidad="1">
+        <img class="laboratorio__duende" src="img/lab-dormido.webp" srcset="img/lab-dormido-540.webp 540w, img/lab-dormido.webp 760w" sizes="(max-width:760px) 45vw, 60vw" fetchpriority="high" decoding="sync" width="760" height="1000" alt="El duende de Goblin Grappler, dormido en una cápsula de laboratorio">
+        <canvas role="img" aria-label="Un duende dormido en una cápsula de laboratorio. Al bajar, despierta, rompe el cristal y sale."></canvas>
+      </div>
+      <img class="laboratorio__mesa" data-profundidad="1.6" src="img/lab-mesa.webp" width="206" height="550" alt="">
+    </div>
+    <div class="portada__texto">
+      <h1 class="portada__titulo" translate="no">Goblin <span class="color-verde">Grappler</span></h1>
+      <p class="portada__intro">Soy Álvaro. Estudio y entreno para llegar al más alto nivel. Acompáñame en mi camino.</p>
+      <p class="portada__logro">Compito en grappling.</p>
+      <a class="boton" href="#metodo">Mira mi fórmula</a>
+      <p class="portada__pista">Baja y despiértalo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- QUIÉN SOY -->
+<section class="zona quien-soy" id="historia">
+  <img class="quien-soy__foto" src="img/quien-soy.webp" srcset="img/quien-soy-520.webp 520w, img/quien-soy.webp 838w" sizes="(max-width:760px) 45vw, (max-width:1100px) 44vw, 27vw" loading="lazy" decoding="async" width="1040" height="1170" alt="Álvaro levanta el brazo en el ring, bajo los focos, en la velada de Warrior Squad">
+  <div class="quien-soy__texto">
+    <h2>Quién soy</h2>
+    <p>Soy Álvaro y hago artes marciales desde pequeño. Fui competidor de <span class="sin-partir">K-1</span>, pero me rompí un brazo y la mano.</p>
+    <p class="frase">Los médicos me dijeron que <span class="color-verde">no podría competir nunca más.</span></p>
+    <p>Pero yo ya hacía grappling de antes. Decidí empezar ahí mi camino y centrarme solo en eso. Hoy sigo compitiendo y quiero llegar a lo más alto.</p>
+    <p>También me encanta crear contenido, que hoy en día es imprescindible para ser luchador.</p>
+    <a class="boton boton--vacio" href="/GOBLIN-GRAPPLER-WEB/mi-historia">Lee mi historia</a>
+  </div>
+  <img class="quien-soy__foto" src="img/quien-soy-2.webp" srcset="img/quien-soy-2-520.webp 520w, img/quien-soy-2.webp 1040w" sizes="(max-width:760px) 45vw, (max-width:1100px) 44vw, 27vw" loading="lazy" decoding="async" width="1040" height="1170" alt="Álvaro compite en grappling, encima de su rival, sobre un tatami amarillo">
+</section>
+
+<!-- LA FÓRMULA -->
+<section class="zona formula" id="metodo">
+  <p class="aviso"><svg viewBox="0 0 16 20" aria-hidden="true"><path d="M4 9V6a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="1" y="9" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 12.5v3" stroke="#061412" stroke-width="2" stroke-linecap="round"/></svg>Solo personal autorizado</p>
+  <h2>La fórmula secreta <span class="sello">Confidencial</span></h2>
+  <p class="entradilla">Entreno con mentalidad competitiva, para llevar a la competición lo que trabajo cada día.</p>
+  <p class="formula__resumen"><b>Mis estudios:</b> TSAF (Técnico Superior en Acondicionamiento Físico) y una especialización en coach deportivo, los dos en proceso, y jiu-jitsu moderno en BJJ Fanatics.</p>
+
+  <h3>Los ingredientes</h3>
+  <div class="ingrediente">
+    <div>
+      <h4 class="ingrediente__nombre">Jiu-jitsu</h4>
+      <p class="ingrediente__dosis">6 sesiones y <span class="sin-partir">14 horas</span> a la semana</p>
+      <p>Es la parte importante de la fórmula. Lo entreno con el CLA, un enfoque ecológico.</p>
+    </div>
+    <svg class="gradilla" viewBox="0 0 320 176" role="img" aria-label="Una gradilla con 6 probetas, una por sesión. Las 4 más llenas son las de dos horas y media." data-componente="al-verse">
+      <path class="gradilla__barra" d="M4 128h312v10H4Z"/>
+      <g class="gradilla__probeta" transform="translate(20 0)"><use href="#probeta-fondo"/><g clip-path="url(#probeta-interior)"><rect class="liquido" y="36" width="30" height="120"/></g><use href="#probeta-vidrio"/></g>
+      <g class="gradilla__probeta" transform="translate(70 0)"><use href="#probeta-fondo"/><g clip-path="url(#probeta-interior)"><rect class="liquido" y="36" width="30" height="120"/></g><use href="#probeta-vidrio"/></g>
+      <g class="gradilla__probeta" transform="translate(120 0)"><use href="#probeta-fondo"/><g clip-path="url(#probeta-interior)"><rect class="liquido" y="36" width="30" height="120"/></g><use href="#probeta-vidrio"/></g>
+      <g class="gradilla__probeta" transform="translate(170 0)"><use href="#probeta-fondo"/><g clip-path="url(#probeta-interior)"><rect class="liquido" y="36" width="30" height="120"/></g><use href="#probeta-vidrio"/></g>
+      <g class="gradilla__probeta" transform="translate(220 0)"><use href="#probeta-fondo"/><g clip-path="url(#probeta-interior)"><rect class="liquido" y="58" width="30" height="120"/></g><use href="#probeta-vidrio"/></g>
+      <g class="gradilla__probeta" transform="translate(270 0)"><use href="#probeta-fondo"/><g clip-path="url(#probeta-interior)"><rect class="liquido" y="58" width="30" height="120"/></g><use href="#probeta-vidrio"/></g>
+      <path class="gradilla__barra" d="M4 62h312v12H4Z"/>
+      <path class="gradilla__barra" d="M4 56h9v114H4ZM307 56h9v114h-9ZM0 166h320v8H0Z"/>
+    </svg>
+  </div>
+  <ul class="sesiones">
+    <li class="sesion">
+      <img class="sesion__dibujo" src="img/dibujos/pesas.svg" loading="lazy" width="96" height="122" alt="">
+      <div>
+        <b class="sesion__nombre">Pesas</b>
+        <span class="sesion__detalle">Fuerza, potencia y resistencia</span>
+      </div>
+    </li>
+    <li class="sesion">
+      <img class="sesion__dibujo" src="img/dibujos/judo.svg" loading="lazy" width="96" height="122" alt="">
+      <div>
+        <b class="sesion__nombre">Judo y wrestling</b>
+        <span class="sesion__detalle">2 sesiones por semana</span>
+      </div>
+    </li>
+    <li class="sesion">
+      <img class="sesion__dibujo" src="img/dibujos/tecnica.svg" loading="lazy" width="96" height="122" alt="">
+      <div>
+        <b class="sesion__nombre">Técnica y drilling</b>
+        <span class="sesion__detalle">Para derribos y escapes rápidos</span>
+      </div>
+    </li>
+    <li class="sesion">
+      <img class="sesion__dibujo" src="img/dibujos/sparring.svg" loading="lazy" width="96" height="122" alt="">
+      <div>
+        <b class="sesion__nombre">Sparring</b>
+        <span class="sesion__detalle">Suave, medio y fuerte</span>
+      </div>
+    </li>
+    <li class="sesion">
+      <img class="sesion__dibujo" src="img/dibujos/openmat.svg" loading="lazy" width="96" height="122" alt="">
+      <div>
+        <b class="sesion__nombre">Open mat</b>
+        <span class="sesion__detalle">Luchas y revisión de técnicas</span>
+      </div>
+    </li>
+    <li class="sesion">
+      <img class="sesion__dibujo" src="img/dibujos/movilidad.svg" loading="lazy" width="96" height="122" alt="">
+      <div>
+        <b class="sesion__nombre">Movilidad</b>
+        <span class="sesion__detalle">Suave y para calentar</span>
+      </div>
+    </li>
+  </ul>
+  <p class="secreto">Ingrediente secreto: <button type="button" class="secreto__palabra" data-componente="secreto" aria-label="Destapar el ingrediente secreto">LA CONSTANCIA</button> <small class="secreto__ayuda">Toca para destaparlo</small></p>
+  <a class="boton" href="/GOBLIN-GRAPPLER-WEB/como-entreno">Ver la fórmula completa</a>
+</section>
+
+<!-- RESULTADOS -->
+<section class="banda resultados" id="palmares">
+  <div class="zona">
+    <h2>Resultados <small class="resultados__subtitulo">Palmarés</small></h2>
+    <p class="entradilla">Esto es solo una pequeña parte. Quiero seguir creciendo y seguir entrenando.</p>
+
+    <div class="cifras">
+      <p class="cifra cifra--total"><b class="cifra__numero">11</b> victorias en grappling</p>
+      <p class="cifra"><b class="cifra__numero">8</b> por sumisión</p>
+      <svg class="gradilla" viewBox="0 0 570 176" role="img" aria-label="Una gradilla con 11 probetas, una por victoria. Las 8 verdes son por sumisión." data-componente="al-verse">
+        <path class="gradilla__barra" d="M4 128h562v10H4Z"/>
+        <g class="gradilla__probeta" transform="translate(20 0)"><use href="#probeta-fondo"/><g clip-path="url(#probeta-interior)"><rect class="liquido" y="48" width="30" height="110"/></g><use href="#probeta-vidrio"/></g>
+        <g class="gradilla__probeta" transform="translate(70 0)"><use href="#probeta-fondo"/><g clip-path="url(#probeta-interior)"><rect class="liquido" y="55" width="30" height="110"/></g><use href="#probeta-vidrio"/></g>
+        <g class="gradilla__probeta" transform="translate(120 0)"><use href="#probeta-fondo"/><g clip-path="url(#probeta-interior)"><rect class="liquido" y="44" width="30" height="110"/></g><use href="#probeta-vidrio"/></g>
+        <g class="gradilla__probeta" transform="translate(170 0)"><use href="#probeta-fondo"/><g clip-path="url(#probeta-interior)"><rect class="liquido" y="53" width="30" height="110"/></g><use href="#probeta-vidrio"/></g>
+        <g class="gradilla__probeta" transform="translate(220 0)"><use href="#probeta-fondo"/><g clip-path="url(#probeta-interior)"><rect class="liquido" y="46" width="30" height="110"/></g><use href="#probeta-vidrio"/></g>
+        <g class="gradilla__probeta" transform="translate(270 0)"><use href="#probeta-fondo"/><g clip-path="url(#probeta-interior)"><rect class="liquido" y="56" width="30" height="110"/></g><use href="#probeta-vidrio"/></g>
+        <g class="gradilla__probeta" transform="translate(320 0)"><use href="#probeta-fondo"/><g clip-path="url(#probeta-interior)"><rect class="liquido" y="50" width="30" height="110"/></g><use href="#probeta-vidrio"/></g>
+        <g class="gradilla__probeta" transform="translate(370 0)"><use href="#probeta-fondo"/><g clip-path="url(#probeta-interior)"><rect class="liquido" y="43" width="30" height="110"/></g><use href="#probeta-vidrio"/></g>
+        <g class="gradilla__probeta" transform="translate(420 0)"><use href="#probeta-fondo"/><g clip-path="url(#probeta-interior)"><rect class="liquido liquido--agua" y="66" width="30" height="110"/></g><use href="#probeta-vidrio"/></g>
+        <g class="gradilla__probeta" transform="translate(470 0)"><use href="#probeta-fondo"/><g clip-path="url(#probeta-interior)"><rect class="liquido liquido--agua" y="74" width="30" height="110"/></g><use href="#probeta-vidrio"/></g>
+        <g class="gradilla__probeta" transform="translate(520 0)"><use href="#probeta-fondo"/><g clip-path="url(#probeta-interior)"><rect class="liquido liquido--agua" y="68" width="30" height="110"/></g><use href="#probeta-vidrio"/></g>
+        <path class="gradilla__barra" d="M4 62h562v12H4Z"/>
+        <path class="gradilla__barra" d="M4 56h9v114H4ZM557 56h9v114h-9ZM0 166h570v8H0Z"/>
+      </svg>
+    </div>
+
+    <div class="clips">
+      <div class="clip" data-componente="clip">
+        <video class="clip__video foto-gris" src="img/clips/triangulo-octavos.mp4" width="640" height="480" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        <img class="clip__foto foto-gris" src="img/clips/triangulo-octavos.jpg" width="640" height="480" alt="" loading="lazy" fetchpriority="high" decoding="async">
+        <button type="button" class="clip__boton" aria-label="Ver el triángulo de octavos">
+          <svg class="clip__icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#icono-ver"/></svg>
+          <span class="clip__nombre">Triángulo</span>
+        </button>
+      </div>
+      <div class="clip" data-componente="clip">
+        <video class="clip__video foto-gris" src="img/clips/armbar-cuartos.mp4" width="640" height="480" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        <img class="clip__foto foto-gris" src="img/clips/armbar-cuartos.jpg" width="640" height="480" alt="" loading="lazy" fetchpriority="high" decoding="async">
+        <button type="button" class="clip__boton" aria-label="Ver el armbar de cuartos">
+          <svg class="clip__icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#icono-ver"/></svg>
+          <span class="clip__nombre">Armbar</span>
+        </button>
+      </div>
+      <div class="clip" data-componente="clip">
+        <video class="clip__video foto-gris" src="img/clips/triangulo-semis.mp4" width="640" height="480" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        <img class="clip__foto foto-gris" src="img/clips/triangulo-semis.jpg" width="640" height="480" alt="" loading="lazy" fetchpriority="high" decoding="async">
+        <button type="button" class="clip__boton" aria-label="Ver el triángulo de la semifinal">
+          <svg class="clip__icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#icono-ver"/></svg>
+          <span class="clip__nombre">Triángulo</span>
+        </button>
+      </div>
+      <div class="clip" data-componente="clip">
+        <video class="clip__video foto-gris" src="img/clips/mataleon-final.mp4" width="640" height="480" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        <img class="clip__foto foto-gris" src="img/clips/mataleon-final.jpg" width="640" height="480" alt="" loading="lazy" fetchpriority="high" decoding="async">
+        <button type="button" class="clip__boton" aria-label="Ver el mataleón de la final">
+          <svg class="clip__icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#icono-ver"/></svg>
+          <span class="clip__nombre">Mataleón</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="palmares">
+      <div>
+        <img class="palmares__foto foto-gris enfoque-14" src="img/mano-final.webp" loading="lazy" decoding="async" width="960" height="1200" alt="El árbitro levanta la mano de Álvaro en la final del All Stars">
+        <h3 class="palmares__titulo">Grappling y jiu-jitsu</h3>
+        <ul class="palmares__lista">
+          <li class="logro">
+            <b class="logro__titulo color-oro">Oro</b>
+            <span class="logro__detalle">All Stars Madrid, -64&nbsp;kg · 13 de diciembre de&nbsp;2026</span>
+          </li>
+          <li class="logro">
+            <b class="logro__titulo">5 victorias</b>
+            <span class="logro__detalle">Grappling Industries Madrid, -65&nbsp;kg · 14 de junio de&nbsp;2024 · 2 por sumisión</span>
+          </li>
+          <li class="logro">
+            <b class="logro__titulo color-bronce">Bronce</b>
+            <span class="logro__detalle">European Cup AEJJB, -67,5&nbsp;kg · 15 de noviembre de&nbsp;2026 · 1 por sumisión</span>
+          </li>
+          <li class="logro">
+            <b class="logro__titulo color-bronce">Bronce</b>
+            <span class="logro__detalle">Ibiza Cup BJJ, -68&nbsp;kg · 1 de noviembre de&nbsp;2025 · 1 por sumisión</span>
+          </li>
+          <li class="logro">
+            <b class="logro__titulo color-azul">Cinturón azul</b>
+            <span class="logro__detalle">Con Ronald Romero, en Splinters</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="palmares--antes">
+        <img class="palmares__foto foto-gris" src="img/warrior.webp" loading="lazy" decoding="async" width="1160" height="870" alt="El árbitro levanta la mano de Álvaro en la velada de Warrior Squad">
+        <h3 class="palmares__titulo">Antes, en el K-1</h3>
+        <ul class="palmares__lista">
+          <li class="logro logro--con-dibujo">
+            <b class="logro__titulo color-oro">Campeón del mundial</b>
+            <svg class="cinturon trazo" viewBox="0 0 132 48" aria-hidden="true" data-componente="al-verse">
+              <path pathLength="1" class="cinturon__cuero" d="M3 18 28 17C43 16 49 3 66 3S89 16 104 17L129 18V30L104 31C89 32 83 45 66 45S43 32 28 31L3 30Z"/>
+              <circle pathLength="1" cx="66" cy="24" r="15"/>
+              <circle pathLength="1" cx="36" cy="24" r="4"/>
+              <circle pathLength="1" cx="96" cy="24" r="4"/>
+              <path pathLength="1" d="M63 33.5C54 31 53 20 59 15M69 33.5C78 31 79 20 73 15M56.5 28 53.5 26M56 22.5 53.5 20M75.5 28 78.5 26M76 22.5 78.5 20M66 17V30"/>
+            </svg>
+            <span class="logro__detalle">FPLK, kickboxing, -65&nbsp;kg · Caldas da Rainha, Portugal</span>
+          </li>
+          <li class="logro logro--con-dibujo">
+            <b class="logro__titulo color-plata">Subcampeón de España</b>
+            <svg class="medalla trazo" viewBox="0 0 48 70" aria-hidden="true" data-componente="al-verse">
+              <path pathLength="1" class="medalla__cinta" d="M41 2h-9L20 27h8ZM36.5 2 24 27"/>
+              <path pathLength="1" class="medalla__cinta" d="M7 2h9l12 25h-8ZM11.5 2 24 27"/>
+              <circle pathLength="1" cx="24" cy="50" r="18"/>
+              <circle pathLength="1" cx="24" cy="29.5" r="3"/>
+              <path pathLength="1" class="medalla__globo" d="M16 36.5C10.5 44 10.5 56 16 63.5M32 36.5C37.5 44 37.5 56 32 63.5M6 50h6M36 50h6"/>
+              <path pathLength="1" class="medalla__puesto" d="M19.5 46a4.5 4.5 0 1 1 7.8 3L19.5 57.5h9.5"/>
+            </svg>
+            <span class="logro__detalle">ISKA, -65&nbsp;kg</span>
+          </li>
+          <li class="logro">
+            <b class="logro__titulo color-oro">Campeón de la velada WSFC</b>
+            <span class="logro__detalle">Warrior Squad, -62&nbsp;kg · Por <strong class="color-oro">KO</strong> en el tercer asalto, con un middle kick</span>
+          </li>
+          <li class="logro">
+            <b class="logro__titulo">Ganador de varios opens</b>
+            <span class="logro__detalle">WKA, -65&nbsp;kg · Uno de ellos, por <strong class="color-oro">KO</strong> en el primer asalto</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MI EQUIPO -->
+<section class="zona equipo" id="equipo">
+  <div>
+    <img class="equipo__escudo" src="img/splinters.webp" loading="lazy" decoding="async" width="480" height="480" alt="Logo de Splinters Jiu-Jitsu y MMA">
+    <h2>Mi equipo</h2>
+    <p>Entreno en Splinters Jiu-Jitsu &amp; MMA con Ronald Romero. Las medallas son también de él y de los compañeros con los que entreno cada semana.</p>
+  </div>
+  <figure class="equipo__foto">
+    <img src="img/equipo.webp" loading="lazy" decoding="async" width="820" height="1093" alt="Álvaro con sus compañeros Iceman y El Emperador bajo el cartel de Splinters">
+    <figcaption>Con Iceman y El Emperador, en Splinters.</figcaption>
+  </figure>
+</section>
+
+<!-- ACOMPÁÑAME -->
+<section class="acompaname">
+  <img class="acompaname__foto" src="img/entrada.webp" loading="lazy" decoding="async" width="1000" height="1250" alt="Álvaro entra al tatami del All Stars, de espaldas">
+  <div class="zona">
+    <h2>Acompáñame en mi camino</h2>
+    <p class="acompaname__lema">Estudio y entreno para llegar al más alto nivel</p>
+    <a class="boton" href="https://www.instagram.com/goblin.grappler/"><svg class="icono" viewBox="0 0 20 20" aria-hidden="true"><use href="#icono-instagram"/></svg>Acompáñame en Instagram</a>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section class="zona blog" id="blog">
+  <svg class="rastro rastro--tenue" viewBox="0 0 444 130" aria-hidden="true" data-componente="al-verse" data-visible="entero">
+    <g transform="translate(20 34) rotate(84)"><use href="#huella" x="-15" y="-21" width="30" height="42"/></g>
+    <g transform="translate(94 96) rotate(96)"><use href="#huella" x="-15" y="-21" width="30" height="42"/></g>
+    <g transform="translate(168 44) rotate(84)"><use href="#huella" x="-15" y="-21" width="30" height="42"/></g>
+    <g transform="translate(242 92) rotate(96)"><use href="#huella" x="-15" y="-21" width="30" height="42"/></g>
+    <g transform="translate(316 30) rotate(84)"><use href="#huella" x="-15" y="-21" width="30" height="42"/></g>
+    <g transform="translate(390 78) rotate(96)"><use href="#huella" x="-15" y="-21" width="30" height="42"/></g>
+  </svg>
+  <h2>El blog</h2>
+  <div class="entradas rejilla">
+    <a class="entrada" href="/GOBLIN-GRAPPLER-WEB/prueba-esto-si-no-finalizas-el-triangulo">
+      <img class="entrada__foto foto-gris enfoque-14" src="img/semis.webp" srcset="img/semis-640.webp 640w, img/semis.webp 1000w" sizes="(max-width:760px) 90vw, 29vw" loading="lazy" decoding="async" width="1000" height="1250" alt="Álvaro cierra el triángulo en la semifinal del All Stars">
+      <h3 class="entrada__titulo">Mi técnica para finalizar siempre los triángulos</h3>
+      <p class="entrada__resumen">La enseñé en un reel y la usé en competición.</p>
+      <span class="entrada__leer"><svg class="matraz" viewBox="0 0 28 32" aria-hidden="true"><path class="matraz__nivel" d="M7 20h14l4 7q1 3-2 3H5q-3 0-2-3Z"/><use href="#matraz-vidrio"/></svg>Leer</span>
+    </a>
+    <a class="entrada" href="/GOBLIN-GRAPPLER-WEB/mi-oro-empezo-el-dia-que-perdi">
+      <img class="entrada__foto foto-gris enfoque-100" src="img/bronce.webp" srcset="img/bronce-640.webp 640w, img/bronce.webp 920w" sizes="(max-width:760px) 90vw, 29vw" loading="lazy" decoding="async" width="920" height="994" alt="Álvaro con el bronce de la European Cup">
+      <h3 class="entrada__titulo">Mi oro empezó el día que perdí</h3>
+      <p class="entrada__resumen">Volví a competir, perdí la segunda pelea y un mes después gané el All Stars.</p>
+      <span class="entrada__leer"><svg class="matraz" viewBox="0 0 28 32" aria-hidden="true"><path class="matraz__nivel" d="M7 20h14l4 7q1 3-2 3H5q-3 0-2-3Z"/><use href="#matraz-vidrio"/></svg>Leer</span>
+    </a>
+    <a class="entrada" href="/GOBLIN-GRAPPLER-WEB/4-combates-4-sumisiones">
+      <img class="entrada__foto foto-gris" src="img/blog-final.webp" srcset="img/blog-final-640.webp 640w, img/blog-final.webp 1040w" sizes="(max-width:760px) 90vw, 29vw" loading="lazy" decoding="async" width="1040" height="780" alt="Álvaro controla la espalda de su rival en la final">
+      <h3 class="entrada__titulo">4 combates, 4 sumisiones</h3>
+      <p class="entrada__resumen">Cómo llegué a cada finalización en el All Stars Madrid.</p>
+      <span class="entrada__leer"><svg class="matraz" viewBox="0 0 28 32" aria-hidden="true"><path class="matraz__nivel" d="M7 20h14l4 7q1 3-2 3H5q-3 0-2-3Z"/><use href="#matraz-vidrio"/></svg>Leer</span>
+    </a>
+  </div>
+
+  <h3>Técnicas que uso en mis peleas</h3>
+  <ul class="tecnicas">
+    <li>
+      <a class="tecnica" href="https://www.instagram.com/reel/DfNLNq9KTte/">
+        <svg class="matraz" viewBox="0 0 28 32" aria-hidden="true"><path class="matraz__nivel" d="M7 20h14l4 7q1 3-2 3H5q-3 0-2-3Z"/><use href="#matraz-vidrio"/></svg>
+        <b class="tecnica__nombre">Prueba esto si no finalizas el triángulo</b>
+        <span class="tecnica__accion">Ver el reel</span>
+      </a>
+    </li>
+    <li>
+      <a class="tecnica" href="https://www.instagram.com/reel/DhLVehUO4IR/">
+        <svg class="matraz" viewBox="0 0 28 32" aria-hidden="true"><path class="matraz__nivel" d="M7 20h14l4 7q1 3-2 3H5q-3 0-2-3Z"/><use href="#matraz-vidrio"/></svg>
+        <b class="tecnica__nombre">Kimura imparable</b>
+        <span class="tecnica__accion">Ver el reel</span>
+      </a>
+    </li>
+    <li>
+      <a class="tecnica" href="https://www.instagram.com/reel/DeXAHueKAoJ/">
+        <svg class="matraz" viewBox="0 0 28 32" aria-hidden="true"><path class="matraz__nivel" d="M7 20h14l4 7q1 3-2 3H5q-3 0-2-3Z"/><use href="#matraz-vidrio"/></svg>
+        <b class="tecnica__nombre">High step anti leglockers</b>
+        <span class="tecnica__accion">Ver el reel</span>
+      </a>
+    </li>
+    <li>
+      <a class="tecnica" href="https://www.instagram.com/reel/DepAfuGNL8V/">
+        <svg class="matraz" viewBox="0 0 28 32" aria-hidden="true"><path class="matraz__nivel" d="M7 20h14l4 7q1 3-2 3H5q-3 0-2-3Z"/><use href="#matraz-vidrio"/></svg>
+        <b class="tecnica__nombre">Toma de espalda desde media guardia</b>
+        <span class="tecnica__accion">Ver el reel</span>
+      </a>
+    </li>
+  </ul>
+</section>
+
+<!-- INSTAGRAM -->
+<section class="zona instagram" id="instagram">
+  <svg class="rastro" viewBox="0 0 444 130" aria-hidden="true" data-componente="al-verse" data-visible="entero">
+    <g transform="translate(20 34) rotate(84)"><use href="#huella" x="-15" y="-21" width="30" height="42"/></g>
+    <g transform="translate(94 96) rotate(96)"><use href="#huella" x="-15" y="-21" width="30" height="42"/></g>
+    <g transform="translate(168 44) rotate(84)"><use href="#huella" x="-15" y="-21" width="30" height="42"/></g>
+    <g transform="translate(242 92) rotate(96)"><use href="#huella" x="-15" y="-21" width="30" height="42"/></g>
+    <g transform="translate(316 30) rotate(84)"><use href="#huella" x="-15" y="-21" width="30" height="42"/></g>
+    <g transform="translate(390 78) rotate(96)"><use href="#huella" x="-15" y="-21" width="30" height="42"/></g>
+  </svg>
+  <h2>En Instagram</h2>
+  <a class="muro" href="https://www.instagram.com/goblin.grappler/" aria-label="Ver más en Instagram, @goblin.grappler">
+    <img src="img/ig-1.webp" srcset="img/ig-1-360.webp 360w, img/ig-1.webp 480w" sizes="(max-width:760px) 30vw, 15vw" loading="lazy" decoding="async" width="480" height="600" alt="Álvaro controla el combate en el tatami amarillo">
+    <img class="enfoque-derecha" src="img/suelo.webp" srcset="img/suelo-570.webp 570w, img/suelo.webp 760w" sizes="(max-width:760px) 30vw, 15vw" loading="lazy" decoding="async" width="760" height="562" alt="Álvaro pelea desde el suelo con la grada detrás">
+    <img src="img/ig-2.webp" srcset="img/ig-2-360.webp 360w, img/ig-2.webp 480w" sizes="(max-width:760px) 30vw, 15vw" loading="lazy" decoding="async" width="480" height="600" alt="Álvaro recibe el cinturón azul en Splinters">
+    <img src="img/ig-3.webp" srcset="img/ig-3-360.webp 360w, img/ig-3.webp 480w" sizes="(max-width:760px) 30vw, 15vw" loading="lazy" decoding="async" width="480" height="600" alt="Álvaro con su medalla del All Stars">
+    <img src="img/ig-4.webp" srcset="img/ig-4-360.webp 360w, img/ig-4.webp 480w" sizes="(max-width:760px) 30vw, 15vw" loading="lazy" decoding="async" width="480" height="600" alt="Álvaro con dos compañeros de Splinters">
+    <img src="img/ig-5.webp" srcset="img/ig-5-360.webp 360w, img/ig-5.webp 480w" sizes="(max-width:760px) 30vw, 15vw" loading="lazy" decoding="async" width="480" height="600" alt="Álvaro con su medalla de la European Cup">
+  </a>
+  <a class="boton" href="https://www.instagram.com/goblin.grappler/"><svg class="icono" viewBox="0 0 20 20" aria-hidden="true"><use href="#icono-instagram"/></svg>Sígueme en Instagram</a>
+</section>
+
+<!-- LA MARCA -->
+<section class="marca" id="marca">
+  <div class="zona">
+    <div>
+      <h2>La marca goblin</h2>
+      <p class="marca__texto">Goblin Grappler es mi marca personal. Aquí y en Instagram enseño cómo entreno y cómo compito. Estos dos duendes son mis logos.</p>
+      <p class="marca__texto">¿Tienes un gimnasio o una marca y quieres contar conmigo? Escríbeme por Instagram, a <a class="color-verde" href="https://www.instagram.com/goblin.grappler/">@goblin.grappler</a>.</p>
+    </div>
+    <div class="marca__frascos">
+      <button type="button" class="frasco" data-componente="frasco" aria-label="Golpea el frasco de la cara del duende">
+        <img class="frasco__duende" src="img/cara.webp" loading="lazy" decoding="async" width="420" height="409" alt="">
+      </button>
+      <button type="button" class="frasco" data-componente="frasco" aria-label="Golpea el frasco del duende que agarra un pie">
+        <img class="frasco__duende" src="img/duende-pie.webp" loading="lazy" decoding="async" width="460" height="451" alt="">
+      </button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- PIE: el mismo en todas -->
+<footer class="zona pie">
+  <p class="pie__lema">Sigue mi camino en<br><a class="color-verde" href="https://www.instagram.com/goblin.grappler/">@goblin.grappler</a></p>
+  <a class="pie__subir" href="#arriba" data-componente="al-verse">
+    <span class="pie__texto">Volver arriba</span>
+    <span class="pie__ventana"><img class="pie__duende" src="img/cara.webp" width="420" height="409" alt="" loading="lazy" decoding="async"></span>
+  </a>
+</footer>
+
+<script src="js/componentes.js" defer></script>
+<script src="js/portada/escena.js" defer></script>
+<script src="js/portada/recursos.js" defer></script>
+<script src="js/portada/cajas-duende.js" defer></script>
+<script src="js/portada/duende.js" defer></script>
+<script src="js/portada/liquido.js" defer></script>
+<script src="js/portada/cristal.js" defer></script>
+<script src="js/portada/esquirlas.js" defer></script>
+<script src="js/portada/derrame.js" defer></script>
+<script src="js/portada/pintor.js" defer></script>
+<script src="js/portada/camara.js" defer></script>
+<script src="js/portada/portada.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'; require-trusted-types-for 'script'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <base href="/GOBLIN-GRAPPLER-WEB/">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Página no encontrada · Goblin Grappler</title>
+
+  <meta name="robots" content="noindex">
+
+  <meta name="theme-color" content="#061412">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="icon" type="image/png" sizes="192x192" href="img/icono.png">
+  <link rel="apple-touch-icon" href="img/icono-movil.png">
+
+  <!-- Lo primero que se ve, se pide antes -->
+  <link rel="preload" href="letra/GoblinLab.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="letra/Barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/error.css">
+  <link rel="stylesheet" href="css/utilidades.css">
+</head>
+<body id="arriba">
+<a class="salto" href="/GOBLIN-GRAPPLER-WEB/404.html#contenido">Ir al contenido</a>
+
+<!-- CABECERA: la misma en todas. aria-current marca el apartado de esta página -->
+<header class="cabecera" data-componente="barra-lectura">
+  <a class="cabecera__marca" href="/GOBLIN-GRAPPLER-WEB/"><img src="img/cara-mini.webp" width="220" height="214" alt="Goblin Grappler, inicio"></a>
+  <nav class="cabecera__menu" aria-label="Principal" data-componente="menu-activo">
+    <a href="/GOBLIN-GRAPPLER-WEB/#historia">Historia</a>
+    <a href="/GOBLIN-GRAPPLER-WEB/#metodo">Fórmula</a>
+    <a href="/GOBLIN-GRAPPLER-WEB/#palmares">Resultados</a>
+    <a href="/GOBLIN-GRAPPLER-WEB/#blog">Blog</a>
+    <a href="/GOBLIN-GRAPPLER-WEB/#marca">Marca</a>
+  </nav>
+  <a class="boton boton--vacio cabecera__instagram" href="https://www.instagram.com/goblin.grappler/" aria-label="Instagram, @goblin.grappler">
+    <svg class="icono" viewBox="0 0 20 20" aria-hidden="true">
+      <g id="icono-instagram"><rect x="2" y="2" width="16" height="16" rx="4.5"/><circle cx="10" cy="10" r="3.7"/><path d="M14.7 5.3h.01"/></g>
+    </svg>
+  </a>
+</header>
+
+<main id="contenido" class="zona perdido">
+  <div>
+    <h1>El duende no está aquí</h1>
+    <p>Esta página no existe o la he cambiado de sitio. Vuelve al inicio y sigue el rastro.</p>
+    <a class="boton" href="/GOBLIN-GRAPPLER-WEB/">Volver al inicio</a>
+  </div>
+  <img class="perdido__capsula" src="img/lab-vacia.webp" width="760" height="1000" alt="La cápsula del laboratorio, vacía">
+</main>
+
+<!-- PIE: el mismo en todas -->
+<footer class="zona pie">
+  <p class="pie__lema">Sigue mi camino en<br><a class="color-verde" href="https://www.instagram.com/goblin.grappler/">@goblin.grappler</a></p>
+  <a class="pie__subir" href="/GOBLIN-GRAPPLER-WEB/404.html#arriba" data-componente="al-verse">
+    <span class="pie__texto">Volver arriba</span>
+    <span class="pie__ventana"><img class="pie__duende" src="img/cara.webp" width="420" height="409" alt="" loading="lazy" decoding="async"></span>
+  </a>
+</footer>
+
+<script src="js/componentes.js" defer></script>
+</body>
+</html>

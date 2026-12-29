@@ -1,0 +1,324 @@
+/* =========================================================
+   MI HISTORIA (solo mi-historia.html)
+
+   1. Página y tubo de avance    4. Golpe: la lesión
+   2. Capítulos                  5. Decisión
+   3. Tiras de fotos             6. Cierre y cortometraje
+   ========================================================= */
+
+
+/* ---------- 1. Página y tubo de avance ---------- */
+
+.historia {
+  position: relative;
+  view-timeline: --historia;
+}
+
+.historia h1 {
+  margin-bottom: clamp(44px, 6vw, 84px);
+}
+
+/* Un tubo a la izquierda que se llena según se baja */
+.historia__tubo {
+  position: absolute;
+  top: var(--hueco-seccion);
+  bottom: var(--hueco-seccion);
+  left: calc(var(--margen-lateral) * .32);
+  overflow: hidden;
+  width: 12px;
+  border: 2px solid #3C6F66;
+  border-radius: 9px;
+}
+
+.historia__tubo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--color-agua-oscura), var(--color-verde));
+  transform-origin: top;
+}
+
+@supports (animation-timeline: view()) {
+  .historia__tubo::before {
+    animation: llenar-tubo linear both;
+    animation-timeline: --historia;
+    animation-range: cover 12% cover 88%;
+  }
+}
+
+@keyframes llenar-tubo {
+  from { transform: scaleY(0); }
+}
+
+@media (max-width: 760px) {
+  .historia__tubo {
+    display: none;
+  }
+}
+
+
+/* ---------- 2. Capítulos: una foto y su texto ---------- */
+
+.capitulo {
+  --texto-parrafo: var(--texto-grande);
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(24px, 5vw, 80px);
+  align-items: center;
+  margin-bottom: var(--hueco-capitulo);
+}
+
+.capitulo h2 {
+  margin-bottom: 18px;
+  font-size: var(--titulo-capitulo);
+}
+
+.capitulo p + p {
+  margin-top: 14px;
+}
+
+.capitulo__foto img {
+  width: 100%;
+  aspect-ratio: 13 / 10;
+  border-radius: var(--radio);
+  object-fit: cover;
+}
+
+.capitulo__foto--alta img {
+  aspect-ratio: 1 / 1.08;
+}
+
+/* La foto, a la derecha */
+.capitulo--inverso {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+
+.capitulo--inverso .capitulo__foto {
+  order: 2;
+}
+
+/* Una frase sobre la foto, abajo, para no tapar la cara ni el cinturón */
+.capitulo__foto--con-frase {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radio);
+}
+
+.capitulo__frase {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  max-width: none;
+  padding: clamp(44px, 5vw, 72px) clamp(16px, 2vw, 28px) clamp(14px, 1.6vw, 22px);
+  background: linear-gradient(transparent, rgb(6 20 18 / .88) 55%);
+  color: var(--color-titular);
+  font: 400 clamp(19px, 2vw, 29px)/1.15 var(--letra-titular);
+  text-transform: uppercase;
+}
+
+.capitulo__frase span {
+  display: block;
+}
+
+@media (max-width: 760px) {
+  .capitulo,
+  .capitulo--inverso {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .capitulo--inverso .capitulo__foto {
+    order: 0;
+  }
+}
+
+
+/* ---------- 3. Tiras de fotos ---------- */
+
+.tira {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: var(--hueco-capitulo);
+}
+
+.tira--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.tira img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radio);
+  object-fit: cover;
+}
+
+@media (max-width: 760px) {
+  .tira,
+  .tira--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* De tres fotos, la primera ocupa la fila entera */
+  .tira:not(.tira--4) img:first-child {
+    grid-column: 1 / -1;
+    aspect-ratio: 4 / 3;
+  }
+}
+
+
+/* ---------- 4. Golpe: la lesión ---------- */
+
+.golpe {
+  --texto-parrafo: clamp(1.125rem, 1.6vw, 1.375rem);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  margin-bottom: var(--hueco-capitulo);
+  border-radius: var(--radio);
+  background: var(--color-panel);
+}
+
+.golpe__foto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.golpe__texto {
+  align-self: center;
+  padding: clamp(28px, 5vw, 80px);
+}
+
+.golpe h2 {
+  margin-bottom: 28px;
+  font-size: clamp(46px, 7vw, 104px);
+}
+
+.golpe p + p {
+  margin-top: 22px;
+}
+
+@media (max-width: 760px) {
+  .golpe {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+/* ---------- 5. Decisión: dejé el K-1, elegí la lucha ---------- */
+
+.decision {
+  position: relative;
+  margin-bottom: var(--hueco-amplio);
+  padding: clamp(70px, 12vw, 190px) 0;
+  text-align: center;
+}
+
+.decision::before {
+  --mascara: radial-gradient(closest-side, #000 45%, transparent);
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(../img/fondo.webp) center / cover;
+  opacity: .26;
+  -webkit-mask-image: var(--mascara);
+  mask-image: var(--mascara);
+}
+
+.decision p {
+  position: relative;
+  max-width: none;
+  font: 400 clamp(40px, 9.6vw, 146px)/1.06 var(--letra-titular);
+  text-transform: uppercase;
+}
+
+.decision__antes {
+  color: var(--color-titular);
+}
+
+.decision__ahora {
+  color: var(--color-verde);
+}
+
+/* Los guantes, colgados de un clavo */
+.decision__guantes {
+  position: relative;
+  width: clamp(64px, 6vw, 84px);
+  margin: 0 auto 18px;
+  transform-origin: 50% 6%;
+  transition: transform .6s var(--curva-rebote);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .decision__guantes:hover {
+    transform: rotate(6deg);
+  }
+}
+
+@media (max-width: 760px) {
+  .decision__guantes {
+    width: 64px;
+  }
+}
+
+
+/* ---------- 6. Cierre y cortometraje ---------- */
+
+.cierre {
+  max-width: 20ch;
+  color: var(--color-titular);
+  font: 400 clamp(32px, 4.8vw, 68px)/1.1 var(--letra-titular);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.cierre + .boton {
+  margin: 36px 0 var(--hueco-amplio);
+}
+
+.corto {
+  padding: clamp(24px, 4vw, 52px);
+  border-radius: var(--radio);
+  background: var(--color-panel);
+}
+
+.corto h2 {
+  font-size: var(--titulo-bloque);
+}
+
+.corto p {
+  margin: 10px 0 26px;
+}
+
+/* Todas las fotos a la misma altura, cada una con su proporción */
+.corto__fotos {
+  --alto-foto: 250px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.corto__fotos img {
+  --proporcion: .75;
+  flex: var(--proporcion) 1 calc(var(--proporcion) * var(--alto-foto));
+  width: 0;
+  min-width: 0;
+  max-width: calc(var(--proporcion) * 560px);
+  aspect-ratio: var(--proporcion);
+  border-radius: var(--radio);
+  object-fit: cover;
+}
+
+@media (max-width: 760px) {
+  .corto {
+    margin-right: calc(var(--margen-lateral) * -1);
+    margin-left: calc(var(--margen-lateral) * -1);
+    padding: 32px var(--margen-lateral);
+    border-radius: 0;
+  }
+
+  .corto__fotos {
+    --alto-foto: 170px;
+  }
+}

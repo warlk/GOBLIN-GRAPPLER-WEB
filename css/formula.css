@@ -1,0 +1,325 @@
+/* =========================================================
+   LA FÓRMULA (solo como-entreno.html)
+   Los apartados del plan, en el mismo orden en que salen.
+
+   1. Títulos            5. Ingredientes
+   2. Estudios           6. Rutina
+   3. El combate         7. Temporada
+   4. Qué trabajo        8. Tablas
+   ========================================================= */
+
+
+/* ---------- 1. Títulos ---------- */
+
+.plan h2 {
+  margin-bottom: clamp(28px, 4vw, 52px);
+  font-size: var(--titulo-apartado);
+}
+
+.plan h2.plan__titulo-menor {
+  margin: var(--hueco-bloque) 0 22px;
+  font-size: var(--titulo-bloque);
+}
+
+.plan .zona > h3 {
+  margin: clamp(48px, 6vw, 80px) 0 22px;
+}
+
+.nota {
+  margin-top: 28px;
+  color: var(--color-titular);
+  font-size: var(--texto-grande);
+}
+
+.plan .destaca {
+  max-width: 24ch;
+  margin: clamp(44px, 6vw, 80px) 0 36px;
+  font-size: clamp(30px, 4.6vw, 60px);
+  text-wrap: balance;
+}
+
+
+/* ---------- 2. Estudios ---------- */
+
+.estudios {
+  list-style: none;
+}
+
+.estudio {
+  padding-top: 18px;
+  border-top: 3px solid var(--color-verde);
+}
+
+.estudio__nombre {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--color-verde);
+  font: 400 clamp(26px, 2.7vw, 38px)/1.05 var(--letra-titular);
+  text-transform: uppercase;
+}
+
+.estudio__detalle {
+  font-size: var(--texto-grande);
+}
+
+/* Las dos patas del método: pesas y jiu-jitsu ecológico */
+.pilares {
+  --texto-parrafo: var(--texto-medio);
+  margin-top: var(--hueco-bloque);
+}
+
+.pilares h3 {
+  margin-bottom: 14px;
+}
+
+
+/* ---------- 3. El combate en cifras ---------- */
+
+.dato__numero {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--color-verde);
+  font: 400 var(--titulo-cifra)/1 var(--letra-titular);
+  text-transform: uppercase;
+}
+
+/* Un monitor de pulso con la silueta del duende al final */
+.monitor {
+  margin: clamp(36px, 5vw, 64px) 0;
+  padding: 28px clamp(16px, 2.4vw, 32px) 22px;
+  border: 3px solid var(--color-metal);
+  border-radius: 10px;
+  background: var(--color-fondo);
+}
+
+.monitor svg {
+  width: 100%;
+  height: clamp(70px, 9vw, 120px);
+}
+
+.monitor path {
+  fill: none;
+  stroke: var(--color-verde);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-dasharray: 2600;
+  transition: stroke-dashoffset 2.4s linear;
+}
+
+.con-js .monitor:not(.esta-visto) path {
+  stroke-dashoffset: 2600;
+}
+
+.monitor figcaption {
+  margin-top: 16px;
+  color: var(--color-suave);
+}
+
+.ficha h3 {
+  margin-bottom: 10px;
+  font-size: clamp(25px, 2.5vw, 34px);
+}
+
+.ficha__dibujo {
+  width: 56px;
+  margin-bottom: 12px;
+}
+
+
+/* ---------- 4. Qué trabajo ---------- */
+
+.niveles {
+  list-style: none;
+}
+
+.nivel {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 5fr);
+  gap: clamp(16px, 3vw, 44px);
+  align-items: center;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--color-linea);
+}
+
+.nivel__nombre {
+  color: var(--color-titular);
+  font: 400 clamp(24px, 2.4vw, 32px)/1.05 var(--letra-titular);
+  text-transform: uppercase;
+}
+
+/* Una probeta tumbada, llena hasta --lleno */
+.nivel__barra {
+  height: 15px;
+  border: 2px solid var(--color-vidrio);
+  border-left-width: 5px;
+  border-radius: 3px 11px 11px 3px;
+  background: linear-gradient(90deg, var(--color-verde) var(--lleno), var(--color-linea) var(--lleno));
+}
+
+.nivel--100 { --lleno: 100%; }
+.nivel--80 { --lleno: 80%; }
+.nivel--60 { --lleno: 60%; }
+
+@media (max-width: 760px) {
+  .nivel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+}
+
+
+/* ---------- 5. Ingredientes ---------- */
+
+.plan .secreto {
+  margin-top: 30px;
+}
+
+
+/* ---------- 6. Rutina ---------- */
+
+.rutina {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(16px, 2vw, 28px);
+}
+
+.rutina__hoja {
+  position: relative;
+  padding: clamp(22px, 3vw, 40px);
+  border-radius: var(--radio);
+  background: var(--color-panel);
+}
+
+.rutina__hoja h3 {
+  margin-bottom: 6px;
+  color: var(--color-verde);
+}
+
+.rutina__clip {
+  position: absolute;
+  top: -15px;
+  right: clamp(20px, 3vw, 38px);
+  width: 20px;
+  height: 47px;
+  color: var(--color-suave);
+  transform: rotate(7deg);
+}
+
+.rutina__ejercicios {
+  margin-top: 20px;
+  list-style: none;
+}
+
+.rutina__ejercicios li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 13px 0;
+  border-top: 1px solid var(--color-linea);
+  font-size: var(--texto-grande);
+}
+
+.rutina__ejercicios b {
+  color: var(--color-titular);
+  font: 400 clamp(22px, 2vw, 28px)/1 var(--letra-titular);
+  white-space: nowrap;
+}
+
+.control dt {
+  margin-bottom: 6px;
+  color: var(--color-verde);
+  font-size: 1.3125rem;
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .rutina {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+/* ---------- 7. Temporada ---------- */
+
+.ficha .dato__numero {
+  margin-bottom: 16px;
+}
+
+.consejos {
+  margin-top: clamp(44px, 5vw, 72px);
+  padding-top: clamp(36px, 4vw, 52px);
+  border-top: 1px solid var(--color-linea);
+}
+
+.consejos ul {
+  list-style: none;
+}
+
+.consejos li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-linea);
+}
+
+
+/* ---------- 8. Tablas ---------- */
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.tabla th,
+.tabla td {
+  width: 38%;
+  padding: 16px 20px 16px 0;
+  border-bottom: 1px solid var(--color-linea);
+  font-weight: 400;
+  vertical-align: top;
+}
+
+.tabla th:first-child {
+  width: 24%;
+}
+
+.tabla thead th {
+  padding-top: 0;
+  color: var(--color-suave);
+}
+
+.tabla tbody th {
+  color: var(--color-titular);
+  font-weight: 600;
+}
+
+/* En el móvil cada fila es una ficha: una celda debajo de otra */
+@media (max-width: 760px) {
+  .tabla thead {
+    display: none;
+  }
+
+  .tabla tr {
+    display: block;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--color-linea);
+  }
+
+  .tabla tbody th:first-child,
+  .tabla tbody td {
+    display: block;
+    width: auto;
+    padding: 0;
+    border: 0;
+  }
+
+  .tabla tbody th {
+    color: var(--color-verde);
+    font-size: 1.1875rem;
+  }
+
+  .tabla td + td {
+    margin-top: 4px;
+    color: var(--color-suave);
+  }
+}

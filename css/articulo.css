@@ -1,0 +1,145 @@
+/* =========================================================
+   ARTÍCULO (las tres entradas del blog)
+   Una entrada nueva usa estas mismas piezas, sin estilos propios.
+   ========================================================= */
+
+.articulo {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: clamp(40px, 6vw, 80px) var(--margen-lateral) var(--hueco-seccion);
+}
+
+.articulo h1 {
+  margin-bottom: 24px;
+  font-size: clamp(46px, 8vw, 96px);
+}
+
+.articulo h2 {
+  margin: 56px 0 14px;
+  font-size: clamp(34px, 4.6vw, 56px);
+}
+
+.articulo p + p {
+  margin-top: 16px;
+}
+
+.articulo .entradilla {
+  margin-bottom: 36px;
+}
+
+.articulo .articulo__firma {
+  margin: -18px 0 30px;
+  color: var(--color-suave);
+  font-size: 1rem;
+}
+
+.articulo .destaca {
+  max-width: 22ch;
+  margin: 44px 0;
+}
+
+
+/* ---------- Fotos ---------- */
+
+.articulo__foto {
+  width: 100%;
+  margin: 36px 0;
+  border-radius: var(--radio);
+}
+
+.articulo__foto--recortada {
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+}
+
+/* El duende, agarrado a la esquina de la foto */
+.foto-con-duende {
+  position: relative;
+  margin: 36px 0 64px;
+}
+
+.foto-con-duende__foto {
+  width: 100%;
+  border-radius: var(--radio);
+}
+
+.foto-con-duende__duende {
+  position: absolute;
+  right: -10px;
+  bottom: -30px;
+  width: clamp(68px, 10vw, 96px);
+  border-radius: var(--radio);
+  transform-origin: 60% 10%;
+  transition: transform .4s var(--curva-rebote);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .foto-con-duende:hover .foto-con-duende__duende {
+    transform: rotate(-7deg);
+  }
+}
+
+@media (max-width: 760px) {
+  .foto-con-duende__duende {
+    right: -8px;
+  }
+}
+
+
+/* ---------- Probeta de cada combate: más llena según avanza ---------- */
+
+.probeta {
+  display: inline-block;
+  width: auto;
+  height: 1.15em;
+  margin-right: .35em;
+  vertical-align: -.16em;
+}
+
+
+/* ---------- Pasos numerados ---------- */
+
+.pasos {
+  margin-top: 22px;
+  list-style: none;
+  counter-reset: paso;
+}
+
+.pasos li {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  padding: 13px 0;
+  border-top: 1px solid var(--color-linea);
+  counter-increment: paso;
+}
+
+.pasos li::before {
+  content: counter(paso);
+  min-width: 1ch;
+  color: var(--color-verde);
+  font: 400 1.75rem/1 var(--letra-titular);
+}
+
+
+/* ---------- Final: cenefa y botones ---------- */
+
+.cenefa {
+  width: min(70%, 220px);
+  margin: 48px 0 0;
+  border-radius: 3px;
+  opacity: .85;
+}
+
+.articulo .botonera {
+  margin-top: 48px;
+}
+
+.articulo .botonera + p {
+  margin-top: 24px;
+}
+
+.articulo .botonera + p a {
+  display: inline-block;
+  padding: 8px 0;
+}

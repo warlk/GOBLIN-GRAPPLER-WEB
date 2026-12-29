@@ -1,0 +1,43 @@
+/* =========================================================
+   UTILIDADES
+   Clases sueltas que hacen una sola cosa. Se carga la última
+   en todas las páginas, por eso mandan sobre lo anterior.
+   ========================================================= */
+
+/* Color de una palabra. El amarillo, solo para el oro. */
+.color-verde { color: var(--color-verde); }
+.color-oro { color: var(--color-oro); }
+.color-plata { color: var(--color-plata); }
+.color-bronce { color: var(--color-bronce); }
+.color-azul { color: var(--color-azul); }
+
+/* Lo de dentro no se parte entre dos líneas */
+.sin-partir { white-space: nowrap; }
+
+/* Fotos en el gris verdoso de la web */
+.foto-gris { filter: grayscale(1) sepia(.28) hue-rotate(112deg) brightness(.94); }
+
+/* Qué parte de la foto se ve cuando se recorta: 0 arriba, 100 abajo */
+.enfoque-0 { object-position: 50% 0; }
+.enfoque-10 { object-position: 50% 10%; }
+.enfoque-12 { object-position: 50% 12%; }
+.enfoque-14 { object-position: 50% 14%; }
+.enfoque-30 { object-position: 50% 30%; }
+.enfoque-32 { object-position: 50% 32%; }
+.enfoque-60 { object-position: 50% 60%; }
+.enfoque-100 { object-position: 50% 100%; }
+.enfoque-derecha { object-position: 88% 50%; }
+
+/* Quien pide menos movimiento lo ve todo quieto y ya colocado */
+@media (prefers-reduced-motion: reduce) {
+  html.con-bajada-suave {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

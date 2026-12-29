@@ -1,0 +1,37 @@
+/* =========================================================
+   PÁGINA NO ENCONTRADA (solo 404.html)
+   ========================================================= */
+
+.perdido {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 80px);
+  align-items: center;
+  min-height: min(860px, calc(100svh - 74px));
+}
+
+.perdido h1 {
+  font-size: clamp(46px, 7vw, 100px);
+}
+
+.perdido p {
+  margin: 22px 0 30px;
+  font-size: 21px;
+}
+
+.perdido__capsula {
+  width: auto;
+  max-height: 56vh;
+  margin: auto;
+}
+
+@media (max-width: 760px) {
+  .perdido {
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: 40px;
+  }
+
+  .perdido__capsula {
+    max-height: 34vh;
+  }
+}
